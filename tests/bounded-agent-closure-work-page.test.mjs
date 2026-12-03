@@ -23,24 +23,22 @@ test("Bounded Agent Closure has a website-first conceptual overview", async () =
 
   for (const expected of [
     `<link rel="canonical" href="${overviewUrl}">`,
-    "The gap after shutdown",
-    "Closure belongs to the retiring principal",
-    "The consequence cone",
-    "Five dispositions, not one cleanup rule",
-    "Two opposite errors",
-    "Silence is not closure",
-    "Fresh evidence matters",
-    "One clean scan is not enough",
-    "What a scan must establish",
-    "Four evidence domains",
-    "CLOSED, INCOMPLETE, and UNKNOWN",
+    "Core idea",
+    "Which consequences belong to the retiring agent?",
+    "Required end states",
+    "Evidence required for closure",
+    "Confirmation across scans",
+    "Verification results",
     "The eight boundary cases",
-    "How BAC fits with existing lifecycle systems",
-    "The Inspector",
-    "Result",
-    "Where the verifier stops",
+    "Using the Inspector",
+    "Scope and evidence contracts",
     "Frozen record",
     "Research and source record",
+    "Related RISU research",
+    "External references",
+    "/research/#bigdata-2026-clawback",
+    "10.5281/zenodo.24523052",
+    "https://arxiv.org/abs/2609.21284",
     "RISU_AGENT_CLOSURE_V0",
     "CLOSED within RISU_AGENT_CLOSURE_V0 and the declared source contracts.",
     "C2 Transitive Zombie",
@@ -60,19 +58,29 @@ test("Bounded Agent Closure has a website-first conceptual overview", async () =
     inspectorUrl,
     "/tools/agent-closure-inspector/evaluator-provenance.json",
     "browser-targeted build from the frozen v0.3 verifier",
-    "not uploaded to RISU",
+    "without upload to RISU or persistence by the Inspector",
     "no server-side evidence-evaluation endpoint",
     repositoryUrl,
   ]) assert.ok(page.includes(expected), expected);
 
-  assert.match(page, /Disabling an autonomous agent stops future authority/iu);
+  assert.match(page, /new-business authority is blocked/iu);
   assert.match(page, /action report is metadata/iu);
   assert.match(page, /object may remain active/iu);
-  assert.match(page, /Missing evidence is uncertainty/iu);
-  assert.match(page, /final scan and the immediately preceding scan must both qualify/iu);
-  assert.match(page, /No live-runtime adapter is part of the frozen v0\.3 line/iu);
-  assert.match(page, /BAC puts principal-relative transitive attribution/iu);
-  assert.doesNotMatch(page, /hosted Inspector is intentionally limited to the eight canonical generated evaluations/iu);
+  assert.match(page, /Missing evidence produces uncertainty/iu);
+  assert.match(page, /final two consecutive scans/iu);
+  assert.match(page, /at least its declared visibility lag/iu);
+  assert.match(page, /starts at the evidence-bundle boundary/iu);
+  assert.match(page, /authentication of the underlying observations remains a source responsibility/iu);
+  assert.match(page, /class="bac-research"/u);
+  assert.doesNotMatch(page, /class="callout"/u);
+  assert.equal((page.match(/<tr><th scope="row">C[1-8] /g)||[]).length, 8);
+  const css = await readPublic("assets/style.css");
+  assert.match(css, /\.callout \{[^}]*border:0;[^}]*\}/u);
+  assert.match(css, /\.bac-research \.prose h2:first-child \{ margin-top:0; \}/u);
+  for (const path of ["tools/negative-result-warrant/inspector.css","tools/negative-result-warrant/inspector-refresh.css"]) {
+    const toolCss = await readPublic(path);
+    assert.doesNotMatch(toolCss, /\.trust-note\s*\{[^}]*border-left/iu);
+  }
 
   for (const label of [">Research</a>", ">Publications</a>", ">Tools</a>", ">About</a>"]) {
     assert.ok(page.includes(label), label);

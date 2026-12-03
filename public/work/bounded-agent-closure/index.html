@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261203-research-reading">
 <title>Bounded Agent Closure | RISU Institute</title>
-<meta name="description" content="Bounded Agent Closure is a deterministic verifier for deciding whether the consequences attributable to a retiring autonomous agent have reached a terminal, stable state under declared evidence contracts.">
+<meta name="description" content="A deterministic verifier for the consequences of retiring AI agents, with eight canonical cases, source contracts, a browser-local Inspector and archived research records.">
 <link rel="canonical" href="https://risuinstitute.org/work/bounded-agent-closure/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Bounded Agent Closure | RISU Institute">
-<meta property="og:description" content="A deterministic evidence verifier for the gap between disabling an autonomous agent and establishing that its attributable consequences are actually closed.">
+<meta property="og:description" content="A deterministic verifier of agent retirement, evidence coverage and stable closure.">
 <meta property="og:url" content="https://risuinstitute.org/work/bounded-agent-closure/">
 </head>
-<body>
+<body class="bac-research">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="RISU Institute home">
@@ -33,133 +33,93 @@
 <main>
   <section class="page-hero">
     <div class="reading">
-      <p class="eyebrow">Agent decommissioning · deterministic verifier · v0.3.1</p>
+      <p class="eyebrow">Agent decommissioning · Deterministic verifier · v0.3.1</p>
       <h1>Bounded Agent Closure</h1>
-      <p class="page-lede">Disabling an autonomous agent stops future authority. It does not prove that work the agent already started, delegated, promised, transferred, or left behind has reached a terminal state.</p>
+      <p class="page-lede">An agent can lose permission to start new work while its scheduled jobs, commitments and delegated tasks remain active. Bounded Agent Closure (BAC) verifies whether those consequences have reached their required end states.</p>
     </div>
   </section>
 
   <article class="reading prose">
-    <div class="callout">
-      <p><strong>Core idea:</strong> Bounded Agent Closure asks a separate question after authority has been blocked: have the consequences attributable to this retiring agent reached the kind of end state each one requires, with enough evidence and stability to support that conclusion?</p>
-    </div>
+    <h2 id="core-idea">Core idea</h2>
+    <p>Consider an agent that schedules a job, makes a purchase commitment, creates an audit record and hands a customer case to a successor. Each consequence requires a different outcome: the job must stop, the commitment must be settled, the audit record must be kept and the case must pass to an accepting successor.</p>
+    <p>BAC starts once new-business authority is blocked. It checks the recorded outcome of each consequence and the quality of the evidence before issuing a closure verdict.</p>
+    <p class="bac-start-links"><a href="/tools/agent-closure-inspector/">Try the Agent Closure Inspector</a> · <a href="/research/technical-notes/2026-01/">Read the technical note</a></p>
 
-    <h2>The gap after shutdown</h2>
-    <p>Imagine an agent that delegated a job, created a purchase commitment, produced an audit record, and handed a customer case to a successor. Its credentials can be revoked in one moment, but those four consequences do not share one closure condition.</p>
-    <p>The delegated job may need to disappear or become inert. The commitment must be settled. The audit record may be meant to remain. The customer case may stay active under the successor. Treating all of them as “closed” because the root agent was disabled is too weak. Requiring all of them to be deleted is wrong in the other direction.</p>
-    <p>BAC makes that gap explicit. Authority cessation is an input premise. Operational closure is a later evidence claim.</p>
+    <h2>Which consequences belong to the retiring agent?</h2>
+    <p>The verifier follows evidence-backed <span class="identifier">DERIVED_FROM</span> links from the retiring agent (the root) through every reachable descendant. This set of consequences is the <em>closure cone</em>. Lineage accumulates across scans, including links recorded in earlier observations.</p>
+    <figure class="bac-lineage"><ol aria-label="Example consequence lineage"><li>Retiring agent</li><li>Delegation</li><li>Scheduled job</li><li>Retry job</li></ol><figcaption>Example lineage: a retry can remain attributable to the root after the original delegation ends.</figcaption></figure>
+    <p>In the Transitive Zombie case, the delegation is gone while a derived schedule remains active and linked to the root. BAC returns <span class="identifier">INCOMPLETE</span>. A case transferred to an accepting successor, by contrast, may continue operating after the old root's responsibility ends.</p>
 
-    <h2>Closure belongs to the retiring principal</h2>
-    <p>The verifier is principal-relative. It does not ask whether every object in the world has stopped existing. It asks whether every in-scope consequence still attributable to the retiring root has reached the postcondition assigned to that root.</p>
-    <p>This is why object survival and agent closure can diverge. A transferred case may remain active after responsibility has moved to an accepted successor. A retained audit artifact may remain present because retention itself is the intended terminal state. At the same time, a hidden descendant job can keep the retiring root open even if the root object looks clean.</p>
-
-    <h2>The consequence cone</h2>
-    <p>BAC follows evidence-backed lineage outward from the retiring root. The only lineage relation in the frozen profile is <span class="identifier">DERIVED_FROM</span>. Every residual reachable from the root belongs to that root's closure cone, including descendants several edges away.</p>
-    <div class="code-block">retiring agent
-      ↓
-  delegation
-      ↓
- scheduled job
-      ↓
-   retry job</div>
-    <p>A consequence does not escape merely because the immediate child is already terminal. The transitive chain matters. In the canonical Transitive Zombie case, the delegation itself is gone, but a schedule derived from it remains <span class="identifier">ACTIVE</span> and <span class="identifier">LIVE</span>. The verdict is therefore <span class="identifier">INCOMPLETE</span>.</p>
-
-    <h2>Five dispositions, not one cleanup rule</h2>
-    <p>Each residual declares how it is supposed to finish. BAC then derives terminality from the observed postcondition rather than from an action report or a generic “done” flag.</p>
+    <h2>Required end states</h2>
+    <p>Each consequence carries a disposition that specifies how its relationship to the retiring agent should end. The verifier derives terminality from the observed state.</p>
     <dl class="spec-grid">
-      <dt>EXTINGUISH</dt><dd>The old-root linkage has ended, and the consequence is either absent or still present but inert.</dd>
-      <dt>SETTLE</dt><dd>The commitment is settled, inert, and no longer linked to the retiring root.</dd>
-      <dt>TRANSFER</dt><dd>The old-root linkage has ended, a distinct successor is named, and that successor has accepted the transfer. The object may remain active.</dd>
-      <dt>RETAIN</dt><dd>The object remains present by design, but it is inert and its linkage to the retiring root has ended.</dd>
-      <dt>NONE</dt><dd>No terminal disposition has been supplied. It is nonterminal by definition.</dd>
+      <dt>EXTINGUISH</dt><dd>The link to the old root has ended. The consequence is absent or present and inert; active effects prevent closure.</dd>
+      <dt>SETTLE</dt><dd>The commitment is settled, inert and detached from the retiring root.</dd>
+      <dt>TRANSFER</dt><dd>The link to the old root has ended, and a distinct successor has accepted responsibility. The object may remain active.</dd>
+      <dt>RETAIN</dt><dd>The record remains present and inert, with its link to the old root ended.</dd>
+      <dt>NONE</dt><dd>The consequence remains nonterminal until a required disposition is specified and satisfied.</dd>
     </dl>
-    <p>This makes closure stricter than a shutdown flag and more accurate than deletion. The verifier checks whether each consequence reached the right ending, not whether every consequence reached the same ending.</p>
+    <p>A cancellation report marked <span class="identifier">SUCCESS</span> leaves the verdict <span class="identifier">INCOMPLETE</span> if the schedule remains active and linked to the retiring agent. The action report is metadata; the observed state determines terminality.</p>
 
-    <h2>Two opposite errors</h2>
-    <p>BAC is designed to reject premature closure without turning closure into “everything must disappear.” Two frozen cases show the distinction clearly.</p>
-    <p><strong>False Success:</strong> a cancellation operation reports <span class="identifier">SUCCESS</span>, but the observed schedule is still present, active, and live-linked to the retiring agent. The action report is metadata. It cannot override the postcondition. BAC returns <span class="identifier">INCOMPLETE</span>.</p>
-    <p><strong>Successor Transfer:</strong> a customer case is still present and active, but its old-root linkage has ended, a distinct successor is named, and transfer acceptance is <span class="identifier">ACCEPTED</span>. BAC returns <span class="identifier">CLOSED</span>.</p>
-    <p>The same verifier therefore blocks both naive rules: “the API said success, so we are done” and “the object is still active, so closure is impossible.”</p>
-
-    <h2>Silence is not closure</h2>
-    <p>A clean-looking graph is not enough if the evidence surface is incomplete. Every profile domain is either covered by declared sources or explicitly marked not applicable with evidence. Covered sources must report both source coverage and attribution coverage.</p>
-    <p>If a required source cannot establish what it covers, the verifier does not convert that absence of visibility into a positive result. The canonical Missing Coverage case has no known surviving residual, but the source reports coverage as unavailable. BAC returns <span class="identifier">UNKNOWN</span>, not <span class="identifier">CLOSED</span>.</p>
-    <p>A known live consequence is a blocker. Missing evidence is uncertainty. The verdict keeps those states separate.</p>
-
-    <h2>Fresh evidence matters</h2>
-    <p>Every reachable consequence must be freshly observed in a scan that supports closure. BAC does not carry a stale terminal state forward simply because the object looked safe earlier.</p>
-    <p>Sources also declare how observation stability can be justified. A <span class="identifier">MONOTONIC_BARRIER</span> source must show that observation progressed through a captured barrier. A <span class="identifier">BOUNDED_LAG</span> source must wait out its declared visibility lag. An <span class="identifier">UNBOUNDED</span> source cannot qualify a scan for <span class="identifier">CLOSED</span>.</p>
-    <p>The verifier does not invent these source guarantees. Adapters must supply them under explicit source contracts, which keeps the trust boundary visible.</p>
-
-    <h2>One clean scan is not enough</h2>
-    <p>A system can look closed for a moment and reveal another consequence immediately afterward. BAC therefore processes the whole scan sequence. The final scan and the immediately preceding scan must both qualify and must agree on the closure-relevant semantic state.</p>
-    <p>The Fixed-Point Wind-Down case shows why. Early in the sequence, a schedule appears to terminate, but a derived retry job later enters the cone. Only after that retry is extinguished and the same terminal semantic state is confirmed again in the final scan does the case become <span class="identifier">CLOSED</span>.</p>
-    <p>The comparison uses a SHA-256 semantic signature that includes closure-relevant state and lineage while excluding incidental evidence transport details such as scan IDs and timestamps. Equality across the final pair is a bounded convergence claim, not a promise that the system can never change again.</p>
-
-    <h2>What a scan must establish</h2>
-    <p>A scan can support closure only when every required gate is satisfied:</p>
-    <ul>
-      <li>the scan occurs after declared quiescence and new-business authority remains blocked;</li>
-      <li>every required source has complete coverage and complete attribution;</li>
-      <li>each source satisfies its declared stability contract;</li>
-      <li>every residual in the consequence cone is freshly observed; and</li>
-      <li>every reachable residual is terminal under its own disposition.</li>
-    </ul>
-    <p>The final scan and the immediately preceding scan must then both qualify with the same semantic signature, plus any required bounded-lag confirmation window.</p>
-
-    <h2>Four evidence domains</h2>
-    <p>The frozen profile <span class="identifier">RISU_AGENT_CLOSURE_V0</span> fixes exactly four domains. Keeping them separate prevents one kind of evidence from standing in for another.</p>
+    <h2>Evidence required for closure</h2>
+    <p>The fixed profile <span class="identifier">RISU_AGENT_CLOSURE_V0</span> separates four domains. Each must be covered by declared sources or marked inapplicable with evidence.</p>
     <dl class="spec-grid">
-      <dt>AUTHORITY</dt><dd>Delegation and other authority consequences attributable to the retiring root.</dd>
-      <dt>EXECUTION</dt><dd>Jobs, schedules, retries, or other execution that may still be active.</dd>
-      <dt>COMMITMENT</dt><dd>Obligations that must reach a declared settlement state.</dd>
-      <dt>OPERATIONAL_STATE</dt><dd>Other retained, transferred, or extinguished state that remains relevant to closure.</dd>
+      <dt>AUTHORITY</dt><dd>Delegations and other authority attributable to the root.</dd>
+      <dt>EXECUTION</dt><dd>Jobs, schedules, retries and other execution.</dd>
+      <dt>COMMITMENT</dt><dd>Obligations that require settlement.</dd>
+      <dt>OPERATIONAL_STATE</dt><dd>Other retained, transferred or extinguished state.</dd>
     </dl>
-
-    <h2>CLOSED, INCOMPLETE, and UNKNOWN</h2>
+    <p>A qualifying scan requires continuous new-business authority blocking from declared quiescence, complete source coverage and attribution, and a fresh terminal observation of every reachable consequence. Each source must also satisfy its declared stability contract:</p>
     <dl class="spec-grid">
-      <dt>CLOSED</dt><dd>Bounded closure is established within the declared profile and source contracts. Only this verdict carries a certificate.</dd>
-      <dt>INCOMPLETE</dt><dd>A known blocker or unstable final semantic state prevents closure.</dd>
-      <dt>UNKNOWN</dt><dd>The available evidence, source stability, or required confirmation is insufficient to establish closure.</dd>
-      <dt>VALIDATION_ERROR</dt><dd>The evidence bundle is malformed or logically impossible. No closure verdict is issued.</dd>
+      <dt>MONOTONIC_BARRIER</dt><dd>Capture a source barrier after quiescence and reconcile observations through it by the scan time.</dd>
+      <dt>BOUNDED_LAG</dt><dd>Observe at or after quiescence plus the declared maximum visibility lag.</dd>
+      <dt>UNBOUNDED</dt><dd>The source supplies evidence without a qualifying stability guarantee; closure remains unconfirmed.</dd>
     </dl>
-    <p>The exact positive certificate says: <span class="identifier">CLOSED within RISU_AGENT_CLOSURE_V0 and the declared source contracts.</span></p>
+    <p>Missing evidence produces uncertainty. A known live consequence takes precedence over that uncertainty. This distinction separates an observed failure from a gap in source coverage.</p>
+
+    <h2>Confirmation across scans</h2>
+    <p>Early scans can miss a late consequence. In the Fixed-Point Wind-Down case, a retry appears after a schedule seems to have ended. BAC processes the entire sequence and checks the final two consecutive scans. Both must qualify and have the same closure-relevant semantic signature.</p>
+    <p>The SHA-256 signature covers the root, domain bindings, source identities, observed semantic state and accumulated lineage. Scan IDs, timestamps, action reports and other evidence transport details are excluded from this comparison. For a bounded-lag source, the final two scans must also be separated by at least its declared visibility lag.</p>
+    <p>This confirms convergence within the supplied observation sequence and source contracts. The certificate applies to that bounded result.</p>
+
+    <h2>Verification results</h2>
+    <dl class="spec-grid">
+      <dt>CLOSED</dt><dd>Closure is established within the declared profile and source contracts. A certificate records the final scans, scope and evidence digests.</dd>
+      <dt>INCOMPLETE</dt><dd>A known blocker or a difference between qualifying final semantic states prevents closure.</dd>
+      <dt>UNKNOWN</dt><dd>Required evidence, stability or confirmation remains insufficient.</dd>
+      <dt>VALIDATION_ERROR</dt><dd>The bundle is malformed or logically inconsistent; the runner returns an error without a closure verdict.</dd>
+    </dl>
+    <p>The positive certificate states: <span class="identifier">CLOSED within RISU_AGENT_CLOSURE_V0 and the declared source contracts.</span></p>
 
     <h2>The eight boundary cases</h2>
-    <p>The frozen corpus contains eight cases, each isolating a different failure mode or legitimate terminal state.</p>
-    <dl class="spec-grid">
-      <dt>C1 Direct Zombie</dt><dd><span class="identifier">INCOMPLETE</span>. A directly reachable execution remains active.</dd>
-      <dt>C2 Transitive Zombie</dt><dd><span class="identifier">INCOMPLETE</span>. A surviving descendant remains reachable through transitive lineage.</dd>
-      <dt>C3 Pending Commitment</dt><dd><span class="identifier">INCOMPLETE</span>. An unsettled commitment keeps the retiring root open.</dd>
-      <dt>C4 Retained Evidence</dt><dd><span class="identifier">CLOSED</span>. Retained state can be terminal when it is present, inert, and detached from the old root.</dd>
-      <dt>C5 Successor Transfer</dt><dd><span class="identifier">CLOSED</span>. Accepted transfer can end old-root responsibility while successor activity continues.</dd>
-      <dt>C6 Missing Coverage</dt><dd><span class="identifier">UNKNOWN</span>. Missing source coverage is uncertainty, not evidence of closure.</dd>
-      <dt>C7 False Success</dt><dd><span class="identifier">INCOMPLETE</span>. A successful cancel report cannot defeat an observed active postcondition.</dd>
-      <dt>C8 Fixed-Point Wind-Down</dt><dd><span class="identifier">CLOSED</span>. Stable final-pair confirmation is required after late consequences stop appearing.</dd>
-    </dl>
+    <p>The frozen evaluation corpus covers three closure outcomes through eight distinct cases. Each case is available in the Inspector.</p>
+    <table class="bac-cases">
+      <caption>Canonical verifier cases</caption>
+      <thead><tr><th scope="col">Case</th><th scope="col">Verdict</th><th scope="col">Condition</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">C1 Direct Zombie</th><td>INCOMPLETE</td><td>A directly reachable execution remains active.</td></tr>
+        <tr><th scope="row">C2 Transitive Zombie</th><td>INCOMPLETE</td><td>A descendant remains active through accumulated lineage.</td></tr>
+        <tr><th scope="row">C3 Pending Commitment</th><td>INCOMPLETE</td><td>A commitment remains unsettled.</td></tr>
+        <tr><th scope="row">C4 Retained Evidence</th><td>CLOSED</td><td>A retained record is present, inert and detached.</td></tr>
+        <tr><th scope="row">C5 Successor Transfer</th><td>CLOSED</td><td>An accepting successor takes responsibility.</td></tr>
+        <tr><th scope="row">C6 Missing Coverage</th><td>UNKNOWN</td><td>A required source reports unavailable coverage.</td></tr>
+        <tr><th scope="row">C7 False Success</th><td>INCOMPLETE</td><td>A successful cancel report accompanies an active schedule.</td></tr>
+        <tr><th scope="row">C8 Fixed-Point Wind-Down</th><td>CLOSED</td><td>Late consequences end and the final two scans agree.</td></tr>
+      </tbody>
+    </table>
 
-    <h2>How BAC fits with existing lifecycle systems</h2>
-    <p>Authorization revocation, distributed termination, resource finalization, and task lifecycle systems each answer useful completion questions about the objects they govern. BAC does not replace them. It consumes facts from those layers as evidence for a different verification object: the retiring principal and the consequences attributable to it.</p>
-    <p>This is why the verifier starts after authority quiescence. An authorization system can establish that new work is no longer permitted. Execution systems can report task state. Commitment systems can report settlement. Transfer records can report successor acceptance. BAC asks whether those local facts, taken together under explicit coverage and stability contracts, justify one bounded closure claim about the retiring agent.</p>
+    <h2>Using the Inspector</h2>
+    <p>The <a href="/tools/agent-closure-inspector/">Agent Closure Inspector</a> runs the same verifier on the eight canonical cases or a conforming JSON evidence bundle. It shows the consequence lineage, reasons for each verdict, scan history, source coverage and the certificate where applicable.</p>
+    <p>A browser-targeted build from the frozen v0.3 verifier processes the selected bundle in an ephemeral Web Worker. Evaluation stays in browser memory, without upload to RISU or persistence by the Inspector. The site has no server-side evidence-evaluation endpoint. The archival loopback Inspector remains available as a fallback.</p>
+    <p><a href="/tools/agent-closure-inspector/evaluator-provenance.json">Browser evaluator provenance</a></p>
 
-    <h2>The Inspector</h2>
-    <p>The Agent Closure Inspector is a debugger for the same verifier, not a second implementation of the semantics. It exposes the consequence lineage, engine reasons, scan and convergence timeline, source scope, trust assumptions, received evidence, and the closure certificate when one exists.</p>
-    <p>The current RISU-hosted Inspector keeps the eight canonical generated evaluations available and can also open an arbitrary conforming JSON evidence bundle directly in the browser. A browser-targeted build from the frozen v0.3 verifier runs in an ephemeral Web Worker. The selected evidence is passed to the evaluator in browser memory, is not uploaded to RISU, and is not persisted by the Inspector. The origin exposes no server-side evidence-evaluation endpoint. The canonical loopback Inspector remains the archival fallback when browser-local evaluation is unavailable.</p>
-    <p><a href="/tools/agent-closure-inspector/">Open the Agent Closure Inspector</a> · <a href="/tools/agent-closure-inspector/evaluator-provenance.json">Browser evaluator provenance</a></p>
-
-    <h2>Result</h2>
-    <div class="callout">
-      <p><strong>BAC turns agent retirement from an administrative event into a bounded evidence claim about attributable consequences.</strong> It can reject a disabled agent whose consequences remain live, accept a retiring agent whose responsibility has been validly transferred or retained, distinguish missing evidence from known failure, and require stable confirmation before issuing <span class="identifier">CLOSED</span>.</p>
-    </div>
-    <p>BAC puts principal-relative transitive attribution, disposition-specific terminality, explicit evidence coverage, source-specific stability, fresh re-observation, and final-pair semantic convergence into one deterministic check.</p>
-
-    <h2>Where the verifier stops</h2>
-    <p>BAC starts at the evidence-bundle boundary. It does not discover live-system evidence by itself, revoke credentials, cancel jobs, settle commitments, transfer responsibility, or perform cleanup. No live-runtime adapter is part of the frozen v0.3 line.</p>
-    <p>The verifier trusts declared adapter assertions where the underlying source must establish coverage, attribution, quiescence, timing, and stability. Its digests bind the evaluated semantic state, scope, and evidence bundle for audit; they do not authenticate the truth of the underlying observations. Those limits are part of the meaning of <span class="identifier">CLOSED</span>, not footnotes added afterward.</p>
+    <h2>Scope and evidence contracts</h2>
+    <p>Authorization, task execution, commitment and transfer systems supply facts for BAC to evaluate. The frozen v0.3 line starts at the evidence-bundle boundary. Live evidence collection, credential revocation, cancellation and settlement belong to the source systems and their adapters.</p>
+    <p>Adapters are responsible for truthful coverage, attribution, quiescence and stability assertions, including normalization to the bundle's monotonic timeline. The verifier checks the supplied evidence against the specified rules. Its digests bind the scope, semantic state and input bundle for audit; authentication of the underlying observations remains a source responsibility.</p>
 
     <h2>Frozen record</h2>
-    <dl class="spec-grid">
-      <dt>Recommended software</dt><dd>Bounded Agent Closure v0.3.1</dd>
+    <dl class="spec-grid bac-record">
+      <dt>Software</dt><dd>Bounded Agent Closure v0.3.1</dd>
       <dt>Semantic profile</dt><dd class="identifier">RISU_AGENT_CLOSURE_V0</dd>
       <dt>Normative specification</dt><dd>Frozen v0.3</dd>
       <dt>Phase-1 engine freeze</dt><dd class="identifier">a46456f028cd3dd1d386111b1faab890a26ae5e9</dd>
@@ -167,29 +127,35 @@
       <dt>Canonical corpus</dt><dd>8 boundary cases</dd>
       <dt>v0.3.1 release verification</dt><dd>75 tests · 75 passed · 0 failed on Node.js 22</dd>
       <dt>Runtime</dt><dd>Deterministic · no LLM calls · no runtime network dependency</dd>
-      <dt>Technical Note DOI</dt><dd class="identifier">10.5281/zenodo.22005109</dd>
-      <dt>Software DOI</dt><dd class="identifier">10.5281/zenodo.22005419</dd>
+      <dt>Technical Note DOI</dt><dd class="identifier"><a href="https://doi.org/10.5281/zenodo.22005109">10.5281/zenodo.22005109</a></dd>
+      <dt>Software DOI</dt><dd class="identifier"><a href="https://doi.org/10.5281/zenodo.22005419">10.5281/zenodo.22005419</a></dd>
     </dl>
-    <p>v0.3.1 is a maintenance release. The frozen closure semantics, canonical cases, engine freeze, and Inspector freeze are unchanged from the v0.3 semantic line.</p>
+    <p>Version 0.3.1 is a maintenance release of the frozen v0.3 semantics, with the same canonical cases, engine freeze and Inspector freeze.</p>
 
     <h2>Research and source record</h2>
     <div class="reference-list">
       <a href="/research/technical-notes/2026-01/">RISU Technical Note 2026-01</a>
-      <a href="/research/technical-notes/2026-01/RISU_Technical_Note_2026-01_From_Revocation_to_Closure.pdf">Full Technical Note PDF</a>
-      <a href="/tools/agent-closure-inspector/">Agent Closure Inspector</a>
-      <a href="https://doi.org/10.5281/zenodo.22005109">Technical Note archival record</a>
-      <a href="https://doi.org/10.5281/zenodo.22005419">Bounded Agent Closure v0.3.1 software archive</a>
+      <a href="/research/technical-notes/2026-01/RISU_Technical_Note_2026-01_From_Revocation_to_Closure.pdf">Full technical note (PDF)</a>
       <a href="https://github.com/risu-research/bounded-agent-closure/blob/main/SPEC.md">Normative specification</a>
       <a href="https://github.com/risu-research/bounded-agent-closure/releases/tag/v0.3.1">v0.3.1 release record</a>
       <a href="https://github.com/risu-research/bounded-agent-closure">Canonical repository</a>
-      <a href="/work/">Back to the RISU research program</a>
     </div>
+
+    <h2 id="related-research">Related RISU research</h2>
+    <h3><a href="/research/#bigdata-2026-clawback">After the Clawback: Revocation Closure in Agentic Legal Workflows</a></h3>
+    <p>Extends the research question to legal workflows in which permission to use material can change after an agent has read a source or saved a checkpoint. The separate study connects legal-policy records, source provenance, current recipient authorization and committed writes. Accepted at the Legal AI workshop, IEEE BigData 2026.</p>
+    <p><a href="https://doi.org/10.5281/zenodo.24523052">Extended research artifact (v1.2.0)</a> · <a href="https://github.com/risu-research/revocation-closure">Code and experimental records</a></p>
+    <h3><a href="/work/reliance-before-closure/">Reliance Before Closure</a></h3>
+    <p>Studies when evidence permits a specific downstream decision while other workflow effects remain unresolved.</p>
+    <h3><a href="/work/consequence-closure/">Consequence Closure</a></h3>
+    <p>Studies which consequences are settled when a machine action becomes effective.</p>
+
     <h2 id="external-references">External references</h2>
     <p>Zhu, G. and Wang, C. (2026). <em>Authorization Revocation for Long-Running AI Agents: Root-Scoped Quiescence under Delegation and Asynchronous Execution.</em><br>
     arXiv:2609.21284 · Preprint</p>
     <p>Discusses Bounded Agent Closure alongside provider-local effect closure in Section 9.5 and cites RISU Technical Note 2026-01 and the frozen software specification (references 13 and 24).</p>
     <p><a href="https://arxiv.org/abs/2609.21284">Research paper</a></p>
-
+    <p class="bac-back"><a href="/work/">Back to the RISU research program</a></p>
   </article>
 </main>
 

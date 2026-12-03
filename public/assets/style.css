@@ -514,7 +514,7 @@ code { font-family: var(--mono); }
 .prose p { margin:0 0 18px; }
 .prose ul { margin:14px 0 24px; padding-left:1.25rem; }
 .prose li { margin:8px 0; }
-.callout { margin:30px 0; padding:24px 26px; background:var(--paper-deep); border-left:3px solid var(--accent); }
+.callout { margin:20px 0; padding:0; background:transparent; border:0; }
 .callout p:last-child { margin-bottom:0; }
 .code-block { overflow-x:auto; margin:22px 0; padding:20px 22px; background:#1b211d; color:#f4f6f4; border-radius:3px; font: .86rem/1.6 var(--mono); white-space:pre; }
 .definition { margin:25px 0 35px; padding:28px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); font:500 clamp(1.4rem,3vw,2rem)/1.35 var(--display) !important; }
@@ -1987,4 +1987,46 @@ a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
   .risu-data-page .data-guide { margin-top:22px; padding-top:10px; }
   .risu-data-page .data-finding { padding-bottom:22px; }
   .risu-data-page .data-download-line .text-link { display:inline; overflow-wrap:anywhere; }
+}
+
+/* Bounded Agent Closure: compact research reading, without decorative callouts. */
+.bac-research .reading { width:min(calc(100% - 56px), 760px); }
+.bac-research .page-hero { padding:clamp(30px,4vw,46px) 0 0; border:0; }
+.bac-research .page-hero h1 { font:500 clamp(2rem,3.4vw,2.85rem)/1.16 var(--display); letter-spacing:-.025em; margin:8px 0 12px; }
+.bac-research .page-lede { font-size:1.06rem; line-height:1.65; margin:0; max-width:100%; }
+.bac-research .prose { padding:24px 0 64px; }
+.bac-research .prose h2 { font:500 clamp(1.35rem,2.3vw,1.65rem)/1.28 var(--display); letter-spacing:-.012em; margin:34px 0 12px; padding:0; border:0; }
+.bac-research .prose h2:first-child { margin-top:0; }
+.bac-research .prose h3 { font:600 1rem/1.5 var(--sans); margin:19px 0 6px; }
+.bac-research .prose p,.bac-research .prose li,.bac-research .spec-grid dd { font-size:.99rem; line-height:1.66; }
+.bac-research .prose p { margin:0 0 13px; }
+.bac-research .prose .bac-start-links { font-size:.9rem; margin:16px 0 0; }
+.bac-research .identifier { font-size:.87em; }
+.bac-research .spec-grid { grid-template-columns:minmax(150px, .31fr) minmax(0, 1fr); gap:9px 20px; margin:14px 0 18px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.bac-research .spec-grid dt { font-size:.74rem; text-transform:none; letter-spacing:.015em; line-height:1.5; overflow-wrap:anywhere; }
+.bac-research .spec-grid dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+.bac-research .bac-lineage { margin:17px 0; }
+.bac-research .bac-lineage ol { display:flex; flex-wrap:wrap; align-items:center; gap:8px; list-style:none; padding:10px 0; margin:0; border-block:1px solid var(--line); }
+.bac-research .bac-lineage li { margin:0; font-size:.87rem; }
+.bac-research .bac-lineage li+li::before { content:"→"; color:var(--muted); margin-right:8px; }
+.bac-research .bac-lineage figcaption { margin:6px 0 0; font-size:.8rem; line-height:1.5; color:var(--muted); }
+.bac-research .bac-cases { width:100%; border-collapse:collapse; table-layout:fixed; margin:12px 0 20px; font-size:.86rem; line-height:1.5; }
+.bac-research .bac-cases caption { text-align:left; color:var(--muted); font-size:.79rem; margin-bottom:6px; }
+.bac-research .bac-cases th,.bac-research .bac-cases td { text-align:left; vertical-align:top; padding:8px 7px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.bac-research .bac-cases thead th { border-top:1px solid var(--line-strong); font-weight:650; }
+.bac-research .bac-cases th:first-child { width:29%; }
+.bac-research .bac-cases th:nth-child(2) { width:21%; }
+.bac-research .bac-cases tbody th { font-weight:550; }
+.bac-research .bac-cases td:nth-child(2) { font-family:var(--mono); font-size:.77rem; }
+.bac-research .reference-list { font-size:.93rem; gap:7px; }
+.bac-research .bac-back { margin-top:24px; }
+@media (max-width:600px) {
+  .bac-research .reading { width:calc(100% - 30px); }
+  .bac-research .page-hero { padding-top:28px; }
+  .bac-research .prose { padding-top:20px; }
+  .bac-research .spec-grid { grid-template-columns:minmax(0,1fr); gap:3px; }
+  .bac-research .spec-grid dd { margin:0 0 9px; }
+  .bac-research .bac-cases { font-size:.79rem; }
+  .bac-research .bac-cases td:nth-child(2) { font-size:.69rem; }
+  .bac-research .bac-cases th,.bac-research .bac-cases td { padding:7px 4px; }
 }

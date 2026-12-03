@@ -189,7 +189,7 @@
 
 .verdict-summary { border-color: var(--line); }
 .verdict-summary .verdict-display { font-size: clamp(1.7rem, 3vw, 2.45rem); }
-.trust-note { border-left-color: var(--accent); border-radius: 0 7px 7px 0; background: var(--accent-soft); }
+.trust-note { border: 0; border-radius: 0; background: transparent; padding: 0; }
 .trust-note span { color: var(--accent); }
 .trust-note p { color: var(--text); }
 .diagnostic-row { border-color: var(--line); }

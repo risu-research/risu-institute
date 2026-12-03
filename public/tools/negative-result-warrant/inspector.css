@@ -437,9 +437,9 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 
 .trust-note {
   margin: 22px 0 0;
-  padding: 17px 18px;
-  border-left: 3px solid var(--tool-accent);
-  background: rgba(255,255,255,.46);
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .trust-note span {

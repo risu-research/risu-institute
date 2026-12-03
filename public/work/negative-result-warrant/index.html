@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 <title>Negative Result Warrant | RISU Institute</title>
 <meta name="description" content="Negative Result Warrant studies when a bounded zero-result observation carries enough provider-reported evidence, proposition binding, and receiver validation to support one exact downstream negative premise.">
 <link rel="canonical" href="https://risuinstitute.org/work/negative-result-warrant/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="From a zero-result observation to an exact machine-usable negative premise, with explicit evidence sufficiency, proposition binding, transport, and receiver validation.">
 <meta property="og:url" content="https://risuinstitute.org/work/negative-result-warrant/">
 </head>
-<body>
+<body class="research-reading">
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="/" aria-label="RISU Institute home"><span class="brand-risu">RISU</span><span class="brand-institute">Institute</span></a>
   <nav class="nav" aria-label="Primary"><a href="/work/" aria-current="page">Research</a><a href="/research/">Publications</a><a href="/tools/">Tools</a><a href="/data/">Data</a><a href="/about/">About</a></nav>
@@ -27,7 +27,7 @@
 </div></section>
 
 <article class="reading prose">
-  <div class="callout"><p><strong>Core question:</strong> When may a downstream operation turn a bounded zero-result observation into an exact machine-usable negative premise?</p></div>
+  <p><strong>Core question:</strong> When may a downstream operation turn a bounded zero-result observation into an exact machine-usable negative premise?</p>
 
   <h2>Zero is an observation. Reliance is another step.</h2>
   <p>A provider can truthfully report an empty result without establishing every fact a later operation needs. The request may have been evaluated against a different effective scope, a credential-defined view may matter, or the evidence may simply be too weak to bind the downstream proposition precisely.</p>
@@ -70,10 +70,10 @@ anything else → BLOCK</div>
     <dt>ZeroProposition</dt><dd>The exact structured negative proposition supported by the evidence.</dd>
     <dt>Required premise</dt><dd>The proposition independently derived from the downstream operation's own inputs.</dd>
   </dl>
-  <p>A matching English sentence is not enough. The receiver-validated evidence proposition must match the operation-derived premise exactly.</p>
+  <p>The receiver checks exact proposition identity against the operation-derived premise, beyond similarity between their English descriptions.</p>
 
   <h2>Serialization does not carry validation authority</h2>
-  <p>The reference implementation treats protocol metadata as untrusted after a serialization boundary. Local runtime validation marks are not serialized privileges. A receiver must decode the evidence again, recheck its bindings and issuance invariants, and reconstruct a newly validated object before the premise gate can use it.</p>
+  <p>The reference implementation treats protocol metadata as untrusted after a serialization boundary. Local validation marks apply within the issuing runtime. A receiver must decode the evidence again, recheck its bindings and issuance invariants, and reconstruct a newly validated object before the premise gate can use it.</p>
   <p>MCP is therefore a carrier in the experiment, not the source of the warrant semantic. A successful protocol call says nothing by itself about whether a negative premise is warranted.</p>
 
   <h2>The agent-runtime witness removes the model from the gate</h2>
@@ -84,10 +84,10 @@ anything else → BLOCK</div>
     <dt>Valid evidence, different query</dt><dd><span class="identifier">BLOCK</span>, effect 0.</dd>
     <dt>Tampered source identity</dt><dd>Receiver decode rejects the evidence, then <span class="identifier">BLOCK</span>, effect 0.</dd>
   </dl>
-  <p>The model does not judge the evidence and does not decide PASS or BLOCK. This keeps linguistic persuasion separate from machine-admissible support.</p>
+  <p>Deterministic receiver validation and premise matching decide PASS or BLOCK independently of the model's wording.</p>
 
   <h2>Recorded result</h2>
-  <div class="callout"><p><strong>One real-source vertical slice completed the full chain.</strong> The frozen Algolia run moved from <span class="identifier">UNKNOWN</span> on Q to <span class="identifier">WARRANTED_ZERO</span> on Q′, preserved the same bounded proposition, crossed the official MCP 2026-07-28 path, survived outer and nested receiver decoding, matched an operation-derived exact premise, and executed the local effect exactly once.</p></div>
+  <p><strong>One real-source vertical slice completed the full chain.</strong> The frozen Algolia run moved from <span class="identifier">UNKNOWN</span> on Q to <span class="identifier">WARRANTED_ZERO</span> on Q′, preserved the same bounded proposition, crossed the official MCP 2026-07-28 path, survived outer and nested receiver decoding, matched an operation-derived exact premise, and executed the local effect exactly once.</p>
   <p>The same Phase 3 record reports 10 of 10 real-boundary adversarial controls blocked with zero effects. Its application-level capture and manifest preserve the recorded experiment for offline verification.</p>
 
   <h2>How NRW differs from ClosureProbe</h2>
@@ -100,7 +100,7 @@ anything else → BLOCK</div>
 
   <h2>Scope of the result</h2>
   <p><span class="identifier">WARRANTED_ZERO</span> is observation-relative. It does not assert world-level nonexistence, future truth, provider authenticity, or a lock on source state until commit. The recorded witness covers one Algolia application, one index, one credential-defined view, one nonce query, two observations, one MCP path, and one deterministic local effect.</p>
-  <p>The warrant is issued by the local profile evaluator from provider-reported fields. Algolia did not issue a certificate, and the recorded HTTPS exchange is application-level capture rather than cryptographic server attestation. These boundaries are part of what the profile means.</p>
+  <p>The warrant is issued by the local profile evaluator from provider-reported fields. The certificate is a local evaluator result; the recorded HTTPS exchange is an application-level capture. Cryptographic server attestation would require additional evidence. These boundaries are part of what the profile means.</p>
 
   <h2>Research and source record</h2>
   <dl class="spec-grid">

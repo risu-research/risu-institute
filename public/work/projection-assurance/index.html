@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 <title>Projection Assurance | RISU Institute</title>
 <meta name="description" content="Projection Assurance tests whether distinctions that determine the consequence of a source operation survive projection into an agent-facing interface and still govern the effect.">
 <link rel="canonical" href="https://risuinstitute.org/work/projection-assurance/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="A consequence-centered assurance framework for testing semantic preservation across agent-facing projections without confusing visible surface retention with operative effect preservation.">
 <meta property="og:url" content="https://risuinstitute.org/work/projection-assurance/">
 </head>
-<body>
+<body class="research-reading">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="RISU Institute home">
@@ -40,9 +40,7 @@
   </section>
 
   <article class="reading prose">
-    <div class="callout">
-      <p><strong>Core question:</strong> Which source distinctions determine the declared consequence, do those distinctions survive the projection, and are they still connected to the mechanism that governs the effect?</p>
-    </div>
+    <p><strong>Core question:</strong> Which source distinctions determine the declared consequence, do those distinctions survive the projection, and are they still connected to the mechanism that governs the effect?</p>
 
     <h2>Surface fidelity is not consequence fidelity</h2>
     <p>API and tool translations are often judged by what remains visible: an operation name, an argument, a schema field, a version token, a guard-looking header. Projection Assurance asks a harder question. If two source situations require different consequences, can the projected action still tell them apart, and does that distinction actually constrain the effect?</p>
@@ -74,12 +72,12 @@ projected effect at H1 → merge H1</div>
     <h2>Less surface can still preserve the consequence</h2>
     <p>The frozen Technical Note evaluation also contains the opposite pattern. In the studied Azure Blob path, the target does not preserve a general overwrite-choice surface. Yet the declared consequence is narrower: create only if the blob does not already exist.</p>
     <p>At the effect cut, <span class="identifier">If-None-Match: *</span> realizes that create-if-absent consequence directly. The source control does not need to survive as the same knob when the target has a different mechanism that preserves the declared consequence exactly.</p>
-    <p>This is why Projection Assurance is not schema preservation. It can reject a visually faithful projection and accept a structurally different one when the consequence warrants that difference.</p>
+    <p>The comparison evaluates the specified consequence across source and target, including cases where their interfaces differ.</p>
 
     <h2>Exact realization catches what structure can miss</h2>
-    <p>Structural preservation is necessary for many claims, but it is not the final word. Exact Realization evaluates the projected mechanism against the source consequence over the declared bounded worlds.</p>
+    <p>Structural preservation and effect realization are separate checks. Exact Realization evaluates the projected mechanism against the source consequence over the declared bounded worlds.</p>
     <p>The prospectively frozen PayPal holdout in the Technical Note illustrates the point. An idempotency mechanism exists at the effect side, but a static header value is too coarse when the required distinction is logical-operation specific. The evaluation produces a minimal counterexample and, within the predeclared repair vocabulary, a singleton repair.</p>
-    <p>Here the problem is not the header type itself. The static value fails to encode the logical-operation distinction required by the declared consequence.</p>
+    <p>A static header value fails to encode the logical-operation distinction required by the declared consequence.</p>
 
     <h2>The frozen evaluation stays frozen</h2>
     <p>RISU Technical Note 2026-04 reports the frozen v0.2.0 Evaluation Capsule. That record contains the declared profiles, retained source evidence, qualifications, cryptographic identities, and the reported GitHub, Azure, and PayPal evaluation results.</p>
@@ -88,7 +86,7 @@ projected effect at H1 → merge H1</div>
 
     <h2 id="research-frontier">Research frontier · October 2026</h2>
     <p>The published Projection Assurance record remains frozen. The active RISU Verify frontier now asks a narrower refinement question: can a richer but still finite source model be lowered into the already-qualified bounded execution model without silently dropping, duplicating, reordering, or relabeling consequential behavior?</p>
-    <div class="callout"><p><strong>Current status:</strong> a bounded mediated finite-state source → qualified execution refinement candidate has passed adversarial, generative, orthogonal-reference, and certificate-qualification gates. Production authority remains intentionally unpromoted.</p></div>
+    <p><strong>Current status:</strong> a bounded mediated finite-state source → qualified execution refinement candidate has passed adversarial, generative, orthogonal-reference, and certificate-qualification gates. Production authority remains intentionally unpromoted.</p>
     <dl class="spec-grid">
       <dt>Observed regression</dt><dd>One independently grounded forbidden effect can establish regression when it is bound to the exact executable, world, and observed consequence. A clean run by itself is never promoted into proof of preservation.</dd>
       <dt>Bounded preservation</dt><dd>For an exact hermetic program and explicit finite boundary, independent checkers reconstruct the realized consequence relation from program bytes and enumerated inputs before testing whether every realized consequence is allowed.</dd>
@@ -100,7 +98,7 @@ projected effect at H1 → merge H1</div>
       <dt>Open boundary</dt><dd>The candidate remains deliberately narrow. No production preservation authority has been created for this refinement path, and unrestricted native software, containers, concurrency, network effects, and arbitrary agent stacks remain outside the positive-refinement claim.</dd>
     </dl>
     <p>The progression is evidence-first: frozen adversarial semantics → generated differential testing → an orthogonal reference semantics → independently checked refinement certificates → qualification. One qualification candidate did fail a representation-preserving positive mutation; the oracle was retained, the checker was minimally corrected, and the full qualification campaign was rerun from the new pinned implementation.</p>
-    <p>This checkpoint extends the evidence architecture around the frozen Technical Note and v0.7.0 core; it does not rewrite either. Exact anchors, run identifiers, qualified implementation identities, and nonclaims are recorded in the public <a href="https://github.com/risu-research/risu-verify/blob/main/docs/MEDIATED_REFINEMENT_CHECKPOINT_2026-10.md">October 2026 technical checkpoint</a>.</p>
+    <p>This checkpoint adds evidence qualification to the separately preserved Technical Note and v0.7.0 core. Exact anchors, run identifiers, qualified implementation identities, and nonclaims are recorded in the public <a href="https://github.com/risu-research/risu-verify/blob/main/docs/MEDIATED_REFINEMENT_CHECKPOINT_2026-10.md">October 2026 technical checkpoint</a>.</p>
     <p>The checkpoint is a project-level research update, not a claim of external peer-review acceptance or a new general-purpose product release.</p>
 
         <h2>Certificate-backed external cases</h2>
@@ -129,11 +127,11 @@ reviewed blob SHA compared with current blob SHA
 → PRESERVED
 → C1 / D1 / O1
 → REALIZATION_ESTABLISHED</div>
-    <p>The pair is labeled <span class="identifier">REPAIR_CONSISTENT_HISTORICAL_TRANSITION</span>. The label says that the pinned after revision preserves the declared consequence where the pinned before revision does not, under the same bounded contract. The upstream issue and pull request identify the historical revisions; they do not determine the RISU verdict.</p>
+    <p>The historical comparison is labeled <span class="identifier">REPAIR_CONSISTENT_HISTORICAL_TRANSITION</span>. The label says that the pinned after revision preserves the declared consequence where the pinned before revision does not, under the same bounded contract. The upstream issue and pull request identify the historical revisions; they do not determine the RISU verdict.</p>
 
     <h2>Visible guards are tested, not trusted</h2>
     <p>The Azure DevOps positive control also carries a semantic mutation that keeps the same agent-facing operation, the same <span class="identifier">etag</span> input, the same <span class="identifier">If-Match</span> header surface, and the same source consequence contract. The only change is operative binding: the caller-reviewed ETag is ignored and the latest fetched ETag is used instead.</p>
-    <p>The visible safeguard therefore survives while the consequence does not. The result flips from <span class="identifier">PRESERVED · C1/D1/O1</span> to <span class="identifier">CONSEQUENCE_REGRESSION · C1/D1/O0</span> with <span class="identifier">MECHANISM_MISALIGNMENT</span>. That mutation is a compact demonstration of why interface inspection alone cannot establish consequence preservation.</p>
+    <p>The safeguard remains visible, but the operation now binds a different ETag. The result flips from <span class="identifier">PRESERVED · C1/D1/O1</span> to <span class="identifier">CONSEQUENCE_REGRESSION · C1/D1/O0</span> with <span class="identifier">MECHANISM_MISALIGNMENT</span>. That mutation is a compact demonstration of why interface inspection alone cannot establish consequence preservation.</p>
 
     <h2>The Workbench keeps the proof path inspectable</h2>
     <p>RISU Verify can package one completed run into a content-addressed <span class="identifier">.risu.json</span> handoff. The browser-local Workbench rehashes the embedded report, certificate, run manifest, and available logs, checks their cross-references, and renders the already-produced result without issuing a new scientific verdict.</p>
@@ -141,14 +139,16 @@ reviewed blob SHA compared with current blob SHA
     <p><a href="/tools/#workbench">Open the RISU Verify Workbench</a></p>
 
     <h2>Result</h2>
-    <div class="callout">
-      <p><strong>Projection Assurance makes consequence preservation a testable property of the path from source semantics to agent-facing action.</strong> It distinguishes whether the mapping is legitimate, whether consequence-distinct worlds remain distinguishable, whether the retained distinction reaches the effect-governing mechanism, whether that mechanism realizes the source consequence, and how much of the source capability the projection actually covers.</p>
-    </div>
-    <p>Taken together, the records show why no single interface pattern is a proxy for preservation. Visually similar projections can diverge at the effect, while structurally different projections can still realize the same declared consequence. The assurance record carries the evidence, witnesses, qualifications, and certificate checks that justify that distinction.</p>
+    <p><strong>Projection Assurance makes consequence preservation a testable property of the path from source semantics to agent-facing action.</strong> It distinguishes whether the mapping is legitimate, whether consequence-distinct worlds remain distinguishable, whether the retained distinction reaches the effect-governing mechanism, whether that mechanism realizes the source consequence, and how much of the source capability the projection actually covers.</p>
+    <p>The GitHub merge and Azure Blob cases show two different outcomes: a visible guard can fail to control an effect, while a narrower mechanism can preserve the specified consequence. The assurance record retains the evidence and certificate checks for each case.</p>
 
     <h2>Scope of the result</h2>
     <p>Every result remains relative to a declared source consequence, bounded worlds, retained evidence, explicit semantic premises, and the effect cut under study. Projection Assurance does not establish general agent safety, whole-operation correctness, live-runtime conformance, complete source-model adequacy, or representative ecosystem prevalence.</p>
     <p>Coverage is not inferred from preservation of one slice. A certificate-backed result for an existing-page Azure Wiki edit does not certify the whole upsert tool. A historical GitHub result does not become a live deployment certificate. Later RISU Verify product layers do not gain authority to alter C/D/O or Exact Realization from the frozen scientific core.</p>
+
+    <h2>Related research</h2>
+    <p><a href="/research/#ssr-2026">When One Tool Means Many Actions: A Conformance Criterion for Policy-Preserving Agent Interfaces</a> develops a conformance criterion for agent-facing interfaces and their underlying operations. Regular research paper accepted at Security Standardisation Research 2026.</p>
+    <p><a href="/work/http-mcp-method-inference/">HTTP→MCP Method-Inference Soundness</a> and <a href="/work/problem-semantics/">Problem-Semantics Preservation</a> test specific parts of the API-to-tool translation boundary.</p>
 
     <h2>Research and source record</h2>
     <dl class="spec-grid">

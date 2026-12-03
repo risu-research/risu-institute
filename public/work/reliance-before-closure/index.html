@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 <title>Reliance Before Closure | RISU Institute</title>
 <meta name="description" content="Reliance Before Closure is an executable profile for deciding when a machine may rely on a claim-specific stable verdict before the broader workflow has finished.">
 <link rel="canonical" href="https://risuinstitute.org/work/reliance-before-closure/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="An evidence-qualified interface between unresolved operational futures, claim stability, bounded action effects, and machine reliance before broader workflow closure.">
 <meta property="og:url" content="https://risuinstitute.org/work/reliance-before-closure/">
 </head>
-<body>
+<body class="research-reading">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="RISU Institute home">
@@ -40,13 +40,11 @@
   </section>
 
   <article class="reading prose">
-    <div class="callout">
-      <p><strong>Core idea:</strong> Reliance Before Closure separates workflow completion from decision readiness. It asks whether real evidence has bounded the unresolved futures relevant to one claim, whether that claim stays stable across those futures, and whether a proposed action fits inside the certified margin without changing the verdict.</p>
-    </div>
+    <p><strong>Core idea:</strong> Reliance Before Closure separates workflow completion from decision readiness. It asks whether real evidence has bounded the unresolved futures relevant to one claim, whether that claim stays stable across those futures, and whether a proposed action fits inside the certified margin without changing the verdict.</p>
 
     <h2>The gap before closure</h2>
     <p>Many systems wait for a workflow-wide completion signal before allowing downstream use. That is conservative, but it can be coarser than the decision actually requires. A deployment may still be converging, a controller may still have work to do, or a distributed process may still be open even though the futures capable of changing one specific claim have already been constrained.</p>
-    <p>A favorable snapshot is not enough either. The unfinished future still matters until the system can justify which adverse paths remain possible. Reliance Before Closure works in that gap: it does not require global completion, but it also does not treat a current value as stable merely because it looks good now.</p>
+    <p>A favorable snapshot supplies the current value. Reliance Before Closure also accounts for unresolved paths that could change that value before the proposed decision.</p>
 
     <h2>The relying object is smaller than the workflow</h2>
     <p>The profile is claim-relative. It asks whether one verdict remains stable over the unresolved futures that matter to that verdict. Other parts of the workflow may remain incomplete without affecting that narrower question.</p>
@@ -60,7 +58,7 @@
       <dt>Action effect</dt><dd>How much can the proposed action itself worsen the same claim, including qualified action-induced future expansion?</dd>
       <dt>Relying identity</dt><dd>Do the certificate, action bound, and relying context agree on the exact claim, semantic profile, unit, boundary identity, and trust-profile identity?</dd>
     </dl>
-    <p>Evidence-backed exclusions remain distinct from accepted trust assumptions. If an unknown path could still worsen the claim and has neither been evidenced away nor explicitly accepted under the named trust profile, the system does not manufacture a positive margin.</p>
+    <p>The boundary records evidence-backed exclusions separately from accepted trust assumptions. An unresolved path that could worsen the claim prevents a positive margin unless evidence excludes it or the named trust profile explicitly accepts it.</p>
     <p>For the frozen scalar profile <span class="identifier">THRESHOLD_SLACK_V0</span>, a verified stability certificate carries a nonnegative margin <span class="identifier">M</span>. The proposed action receives a separate qualified claim-worsening bound <span class="identifier">Cₐ</span>, covering its direct effect plus qualified action-induced future expansion.</p>
     <p>Only after those provider-specific qualifications are complete does the provider-blind <span class="identifier">rely()</span> function act. It checks exact semantic and trust identity, requires a proven boundary and stable certificate, requires a proven action bound scoped to post-action admissible futures, and applies:</p>
     <div class="code-block">stable SATISFIED:  SUPPORTED iff Cₐ ≤ M
@@ -77,7 +75,7 @@ stable VIOLATED:   SUPPORTED iff Cₐ &lt; M</div>
 
     <h2>SUPPORTED is not permission or reservation</h2>
     <p>The relying function returns only <span class="identifier">SUPPORTED</span>, <span class="identifier">REQUALIFY</span>, or <span class="identifier">NOT_APPLICABLE</span>. Every output explicitly states that authorization and reservation were not inferred.</p>
-    <p>The recorded concurrency case shows why. Two one-slot actions can each be semantically within the same one-slot stability margin when evaluated independently. That does not reserve the slot twice. At commit time the authoritative Kubernetes quota admitted one action and rejected the other.</p>
+    <p>The concurrency control shows how this works. Two one-slot actions can each be semantically within the same one-slot stability margin when evaluated independently. Both assessments concern the same available slot. At commit time the authoritative Kubernetes quota admitted one action and rejected the other.</p>
     <p>Reliance answers a semantic applicability question. The authoritative system still controls authorization, coordination, admission, and commit success.</p>
 
     <h2>The Kubernetes commissioning</h2>
@@ -117,8 +115,8 @@ later broader workflow closure</div>
     </dl>
 
     <h2>Relationship to broader closure and neighboring systems</h2>
-    <p>Broader closure asks whether the workflow has reached its own terminal condition. Reliance Before Closure asks whether a smaller, claim-specific boundary has already become sufficient for a downstream machine. If that boundary cannot be qualified, waiting for broader closure remains a valid fallback. The profile does not force early action.</p>
-    <p>Runtime verification, relative information completeness, coordination-avoidance results, assume/guarantee reasoning, attestation architectures, safety filters, and action-governance systems already cover important neighboring ideas. Reliance Before Closure does not claim to have invented those foundations.</p>
+    <p>Broader closure asks whether the workflow has reached its own terminal condition. Reliance Before Closure asks whether a smaller, claim-specific boundary has already become sufficient for a downstream machine. If that boundary cannot be qualified, waiting for broader closure remains a valid fallback. Waiting for broader closure remains an available decision.</p>
+    <p>The work draws on runtime verification, relative information completeness, coordination avoidance, assume/guarantee reasoning, attestation architectures and action-governance systems.</p>
     <p>Its narrower engineering result is an executable handoff between heterogeneous operational evidence, an explicitly qualified unresolved-future boundary, a claim-specific stability result, a separately qualified action-effect bound, and a provider-blind relying party.</p>
 
     <h2>Reliance Inspector</h2>
@@ -134,14 +132,15 @@ later broader workflow closure</div>
     </dl>
 
     <h2>Result</h2>
-    <div class="callout">
-      <p><strong>Reliance Before Closure makes a narrower decision boundary consumable by another machine without pretending the broader workflow is finished.</strong> The relying party receives a bounded semantic result only after evidence, assumptions, claim identity, trust identity, stability, and action effect agree.</p>
-    </div>
+    <p><strong>Reliance Before Closure allows a downstream machine to evaluate a specific decision while the broader workflow remains open.</strong> The relying party checks the qualified evidence boundary, claim and trust identities, stability margin and proposed action effect.</p>
     <p>The recorded Kubernetes commissioning supplies an existence result for that architecture: one trust-scoped operational trace reached <span class="identifier">SUPPORTED</span>, committed the qualified action, and only later reached broader Deployment closure.</p>
 
     <h2>Scope and trust boundary</h2>
     <p><span class="identifier">SUPPORTED</span> is not authorization, a reservation, a transaction, an admission decision, or a guarantee that a concurrent commit will succeed. The minimal reference also does not authenticate certificates or action bounds; verified authenticity is a caller-side precondition.</p>
     <p>The Kubernetes result is one scenario-conditioned commissioning trace, not evidence of production prevalence or a universal early-action window. Its positive boundary accepted explicit trust assumptions. Those assumptions remain part of the claim rather than being silently promoted to evidence.</p>
+
+    <h2>Related research</h2>
+    <p><a href="/work/consequence-closure/">Consequence Closure</a> derives the semantic distinctions needed to determine a specified consequence at an action boundary. <a href="/work/bounded-agent-closure/">Bounded Agent Closure</a> verifies the consequences remaining after agent retirement.</p>
 
     <h2>Frozen record and source materials</h2>
     <dl class="spec-grid">

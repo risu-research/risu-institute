@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 <title>Consequence Closure | RISU Institute</title>
 <meta name="description" content="Consequence Closure is a carrier-neutral assurance framework for determining whether the consequence of a machine action is fixed at a declared action cut, what still makes it vary, and what can establish determinacy before action.">
 <link rel="canonical" href="https://risuinstitute.org/work/consequence-closure/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="An assurance framework for consequence determinacy, materiality witnesses, semantic obligations, realizable closure routes, and source-preservation claims at the machine action boundary.">
 <meta property="og:url" content="https://risuinstitute.org/work/consequence-closure/">
 </head>
-<body>
+<body class="research-reading">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="RISU Institute home">
@@ -40,9 +40,7 @@
   </section>
 
   <article class="reading prose">
-    <div class="callout">
-      <p><strong>Core question:</strong> At the moment of action, does every still-possible realization consistent with the current evidence produce the same specified consequence? If two compatible worlds still disagree, Consequence Closure keeps that disagreement as evidence and asks what must be learned or changed to make the consequence determinate.</p>
-    </div>
+    <p><strong>Core question:</strong> At the moment of action, does every still-possible realization consistent with the current evidence produce the same specified consequence? If two compatible worlds still disagree, Consequence Closure keeps that disagreement as evidence and asks what must be learned or changed to make the consequence determinate.</p>
 
     <h2>The question at the moment of action</h2>
     <p>Consequence Closure starts where several familiar assurances can stop too early. An authorization decision can be correct. A control change can be recorded. A status field can be fresh. None of those facts alone establishes what an already available action path will actually do at the moment of effect.</p>
@@ -60,17 +58,17 @@
     <p>The action cut is part of the claim. If a consequence-relevant transition can still occur between the evidence cut and the effect but is missing from the Boundary, a clean snapshot cannot be promoted into an action-level guarantee.</p>
 
     <h2>If two possible worlds disagree, keep both</h2>
-    <p>An <span class="identifier">OPEN</span> result is not returned as a bare failure flag. The verifier preserves two compatible realizations that agree on the selected information but disagree on the consequence.</p>
+    <p>An <span class="identifier">OPEN</span> result includes a concrete counterexample. The verifier preserves two compatible realizations that agree on the selected information but disagree on the consequence.</p>
     <div class="code-block">same current evidence
        ↙          ↘
 realization A   realization B
  consequence x  consequence y
        x ≠ y</div>
-    <p>That pair is a materiality witness. It is not merely an explanation attached after the verdict. It is the concrete reason the current evidence cannot yet determine the consequence.</p>
+    <p>That pair is a materiality witness: both realizations fit the available evidence but produce different consequences.</p>
     <p>For example, the bundled authority trace records that a deployment grant was revoked and that the decision engine observed the revocation, but an earlier bearer capability has not been tested after revocation. The unresolved operativity of that legacy path is what keeps the consequence open.</p>
 
     <h2>Turn the disagreement into semantic obligations</h2>
-    <p>Once a consequence-divergent pair is known, the next question is not “which field looks relevant?” It is which declared semantic distinctions can separate every pair that would otherwise remain indistinguishable while producing different consequences.</p>
+    <p>The next step is to find declared semantic distinctions that separate all otherwise indistinguishable pairs with different consequences.</p>
     <p>Each divergent pair contributes the set of candidate Propositions that distinguish it. Those sets form a materiality hypergraph. A sufficient obligation set must intersect every such edge, and the inclusion-minimal sufficient obligation sets are exactly the inclusion-minimal transversals of that hypergraph.</p>
     <p><strong>Inclusion-minimal does not mean unique or smallest by cardinality.</strong> Several incomparable minimal obligation sets can exist. Inspector v0.5.0 exposes the exact family it computes within the declared portable budget and chooses one member deterministically only for the compact view.</p>
     <p>The reference CEGIS loop discovers only the counterexamples it needs. Within a fixed finite candidate surface and a sound-and-complete fixed-set verifier, it terminates with an inclusion-minimal sufficient obligation set when one exists. If two consequence-divergent realizations agree on every declared Proposition, it returns <span class="identifier">UNRESOLVABLE UNDER DECLARED EVIDENCE SURFACE</span>. That result identifies a vocabulary boundary rather than disguising it as search failure.</p>
@@ -92,7 +90,7 @@ CLOSED(c)</div>
     <p>Declarations are fixed before they justify a result. A witness may motivate a new Proposition or Establishment for a new analysis, but the result that exposed the gap cannot be retroactively repaired by changing the vocabulary or mechanism semantics after the outcome is known.</p>
 
     <h2>A correct final decision can still hide a broken abstraction</h2>
-    <p>Carrier-specific systems need a front end that compiles their source semantics into the small Consequence Closure Core. Matching final outcomes on complete worlds is not enough. Two source abstractions can agree on every final ALLOW or DENY while disagreeing on whether a partial-evidence state is OPEN, what semantic obligations are sufficient, or which closure Route is realizable.</p>
+    <p>Carrier-specific systems need a front end that compiles their source semantics into the small Consequence Closure Core. Preservation also requires agreement on the results of partial-evidence analysis. Two source abstractions can agree on every final ALLOW or DENY while disagreeing on whether a partial-evidence state is OPEN, what semantic obligations are sufficient, or which closure Route is realizable.</p>
     <p>The source-preservation hierarchy therefore names the claim that a front end is actually entitled to export:</p>
     <dl class="spec-grid">
       <dt>P0 · status preservation</dt><dd>Source and Core agree on <span class="identifier">IMPOSSIBLE</span>, <span class="identifier">OPEN</span>, or <span class="identifier">CLOSED(c)</span> at every declared reachable analysis state.</dd>
@@ -102,7 +100,7 @@ CLOSED(c)</div>
     <p>The hierarchy is output-relative. A source representation may be compressed aggressively when the stronger distinctions are unnecessary, but a status-preserving abstraction cannot silently claim that it also preserved the reasons for openness or the operative route structure.</p>
 
     <h2>The Cedar official-runtime gate</h2>
-    <p>The P0/P1 preservation claim was converted into a preregistered differential against the official Cedar runtime rather than left as a hand-built reference-model exercise. The source oracle was <span class="identifier">cedar-policy-cli 4.12.0</span>, pinned to its release commit.</p>
+    <p>A preregistered differential tested P0/P1 preservation against the official Cedar runtime. The source oracle was <span class="identifier">cedar-policy-cli 4.12.0</span>, pinned to its release commit.</p>
     <dl class="spec-grid">
       <dt>Source / Core worlds</dt><dd>64 / 64</dd>
       <dt>Reachable source / Core analysis states</dt><dd>183 / 183</dd>
@@ -126,24 +124,25 @@ CLOSED(c)</div>
       <dt>OAuth paired-control gate</dt><dd>Across 1,024 well-formed declared gate states, the frozen checker emitted no <span class="identifier">SAFE_AT_CUT</span> where the declared oracle was non-safe. Missing positive gates remained OPEN, while direct post-revocation acceptance was UNSAFE.</dd>
       <dt>OAuthLib to Keycloak transfer</dt><dd>The same frozen checker separated the live SAFE condition from the controlled authority-resource split state on OAuthLib 3.3.1 and pinned Keycloak 26.7.2 with semantic repair 0 and provider-specific semantic checker branches 0.</dd>
     </dl>
-    <p>These tests answer different questions rather than adding up to one vague “system pass.” Linux separates administrative state from operative effect. SQLite and Linux pressure generic Route selection across different mechanism families. The filesystem test removes hindsight by freezing selection before the outcome. OAuth controls alternative explanations for a blocked request. The implementation-transfer runs test whether the frozen checker needs provider-specific semantic repair.</p>
+    <p>Each experiment tests a different part of the assurance framework. Linux separates administrative state from operative effect. SQLite and Linux pressure generic Route selection across different mechanism families. The filesystem test removes hindsight by freezing selection before the outcome. OAuth controls alternative explanations for a blocked request. The implementation-transfer runs test whether the frozen checker needs provider-specific semantic repair.</p>
 
     <h2>The assurance object stays challengeable</h2>
     <p>Consequence Closure Inspector v0.5.0 follows the same claim discipline. An OPEN state carries its materiality witness. A selected inclusion-minimal obligation set carries a sufficiency certificate and a concrete removal witness for every selected Proposition, so minimality is replayable rather than asserted by a label.</p>
     <p>The Inspector also keeps exact Core analysis, source-preservation status, cut adequacy, Boundary qualification, declared Routes, and source lineage visibly separate. A model-relative Route is not promoted into a source-system Route without the required preservation evidence.</p>
-    <p>Exactness has a visible computational boundary. The portable implementation accepts at most 20 candidate Propositions and 2,000 worlds, with explicit search budgets for obligation and Route analysis. A budget overrun stops before a semantic result is emitted rather than substituting an approximate closure claim. The release gate matched exact inclusion-minimal obligation families against a brute-force oracle on 300 randomized models.</p>
-    <p>The v2 inspection export binds the declaration, analysis state, compatible realizations, obligation family and certificate, materiality witness, Route tree, qualifications, and deterministic record digest. The goal is not to make a formal result look polished. It is to make the result easier to challenge without changing what it claims.</p>
+    <p>Exactness has a visible computational boundary. The portable implementation accepts at most 20 candidate Propositions and 2,000 worlds, with explicit search budgets for obligation and Route analysis. A budget overrun ends analysis without issuing a semantic result. The release gate matched exact inclusion-minimal obligation families against a brute-force oracle on 300 randomized models.</p>
+    <p>The v2 inspection export binds the declaration, analysis state, compatible realizations, obligation family and certificate, materiality witness, Route tree, qualifications, and deterministic record digest. The exported record allows independent inspection and replay of the qualified result.</p>
     <p><a href="/tools/consequence-closure/">Open the Consequence Closure Inspector</a></p>
 
     <h2>Result</h2>
-    <div class="callout">
-      <p><strong>Consequence Closure turns uncertainty at a machine action boundary into something a system can inspect, challenge, and resolve.</strong> It can show that a consequence is already fixed, preserve a concrete pair showing why it is not, derive the inclusion-minimal semantic distinctions sufficient to determine it, connect those distinctions to declared realizable steps, and keep source and operative qualifications attached to the result.</p>
-    </div>
-    <p>The project does not depend on one policy language, one control plane, or one carrier to define that target. The frozen record demonstrates the Core on a declared formal surface, exact P1 against one official Cedar boundary, prospective and cross-system Route selection under declared mechanism semantics, and frozen evidence checking across two commissioned OAuth implementations.</p>
+    <p><strong>Consequence Closure turns uncertainty at a machine action boundary into something a system can inspect, challenge, and resolve.</strong> It can show that a consequence is already fixed, preserve a concrete pair showing why it is not, derive the inclusion-minimal semantic distinctions sufficient to determine it, connect those distinctions to declared realizable steps, and keep source and operative qualifications attached to the result.</p>
+    <p>The framework defines its target independently of any particular policy language, control plane or carrier. The frozen record demonstrates the Core on a declared formal surface, exact P1 against one official Cedar boundary, prospective and cross-system Route selection under declared mechanism semantics, and frozen evidence checking across two commissioned OAuth implementations.</p>
 
     <h2>Where the result stops</h2>
     <p>Every positive statement remains relative to its declared Boundary, action cut, consequence, candidate vocabulary, and source or mechanism qualifications. The Core cannot infer that a source model is complete, that the cut is adequate, that evidence is authentic, or that a declared mechanism behaves correctly in an uncommissioned environment.</p>
     <p>The Cedar result does not establish general Cedar equivalence and does not establish P2. The Linux, SQLite, filesystem, OAuthLib, and Keycloak runs do not establish general carrier neutrality. A successful commissioning link cannot repair an unproven source-preservation link, and a P1 source result cannot establish the operativity of an unrelated mechanism.</p>
+
+    <h2>Related research</h2>
+    <p><a href="/work/reliance-before-closure/">Reliance Before Closure</a> studies the evidence needed for a particular downstream decision during an open workflow. <a href="/work/bounded-agent-closure/">Bounded Agent Closure</a> evaluates the end states of consequences attributable to a retiring agent.</p>
 
     <h2>Frozen record and source materials</h2>
     <dl class="spec-grid">

@@ -2030,3 +2030,28 @@ a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
   .bac-research .bac-cases td:nth-child(2) { font-size:.69rem; }
   .bac-research .bac-cases th,.bac-research .bac-cases td { padding:7px 4px; }
 }
+
+/* Research reading pages: a consistent editorial hierarchy and compact opening. */
+.research-reading .reading { width:min(calc(100% - 56px), 790px); }
+.research-reading .page-hero { padding:clamp(30px,4vw,46px) 0 0; border:0; }
+.research-reading .page-hero h1 { font:500 clamp(2rem,3.4vw,2.85rem)/1.16 var(--display); letter-spacing:-.025em; margin:8px 0 12px; }
+.research-reading .page-lede { font-size:1.06rem; line-height:1.65; margin:0; max-width:100%; }
+.research-reading .prose { padding:24px 0 64px; }
+.research-reading .prose h2 { font:500 clamp(1.35rem,2.3vw,1.65rem)/1.28 var(--display); letter-spacing:-.012em; margin:34px 0 12px; padding:0; border:0; }
+.research-reading .prose > :first-child { margin-top:0; }
+.research-reading .prose h3 { font:600 1rem/1.5 var(--sans); margin:19px 0 8px; }
+.research-reading .prose p,.research-reading .prose li,.research-reading .spec-grid dd { font-size:.99rem; line-height:1.66; }
+.research-reading .prose p { margin:0 0 13px; }
+.research-reading .prose .callout { margin:16px 0; }
+.research-reading .spec-grid { gap:10px 20px; margin:16px 0 20px; padding:12px 0; border-top:1px solid var(--line); }
+.research-reading .spec-grid dt { font-size:.74rem; text-transform:none; letter-spacing:.015em; line-height:1.5; overflow-wrap:anywhere; }
+.research-reading .spec-grid dd { min-width:0; overflow-wrap:anywhere; }
+.research-reading .identifier { font-size:.87em; }
+.research-reading .reference-list { font-size:.93rem; gap:7px; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .research-reading .reading { width:calc(100% - 30px); }
+  .research-reading .page-hero { padding-top:28px; }
+  .research-reading .prose { padding-top:20px; }
+  .research-reading .spec-grid { grid-template-columns:minmax(0,1fr); gap:3px; }
+  .research-reading .spec-grid dd { margin:0 0 9px; }
+}

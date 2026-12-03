@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 <title>ClosureProbe | RISU Institute</title>
 <meta name="description" content="ClosureProbe is a bounded executable conformance system that traces whether a query-relative negative claim remains justified as evidence crosses observable system boundaries.">
 <link rel="canonical" href="https://risuinstitute.org/work/closureprobe/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="An executable system for locating the first observed boundary where a negative-evidence claim loses, changes, or exceeds its support.">
 <meta property="og:url" content="https://risuinstitute.org/work/closureprobe/">
 </head>
-<body>
+<body class="research-reading">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="RISU Institute home">
@@ -40,9 +40,7 @@
   </section>
 
   <article class="reading prose">
-    <div class="callout">
-      <p><strong>Core idea:</strong> ClosureProbe does not decide whether nothing exists in the world. Given supplied evidence and an observable trace, it checks whether the system still had a receiver-anchored, exact-query basis for saying <span class="identifier">none</span> after the evidence crossed its own boundaries.</p>
-    </div>
+    <p><strong>Core idea:</strong> ClosureProbe does not decide whether nothing exists in the world. Given supplied evidence and an observable trace, it checks whether the system still had a receiver-anchored, exact-query basis for saying <span class="identifier">none</span> after the evidence crossed its own boundaries.</p>
 
     <h2>The problem</h2>
     <p>A zero is not always a negative answer. A search may return an empty page while another page remains. A final continuation page may be empty even though an earlier page contained a match. A request may have been denied, a shard may have failed, a source scope may have changed, or a downstream adapter may have discarded the signal that said the search was incomplete.</p>
@@ -146,17 +144,15 @@ Generic enumeration        explicit controlled traversal contract</div>
 
     <h2>What rc3 hardened</h2>
     <p>The release candidate is the third step in an adversarial hardening sequence. rc2 had already stopped a sender from self-authorizing a downstream evidence upgrade. rc3 moved the trust root one step earlier and required the receiver to reconstruct the trace root itself.</p>
-    <p>It also added explicit <span class="identifier">evidenceAnchored</span> propagation, machine-readable source context, context-bound proposition binding, separate findings for grounding drift and profile substitution, fail-closed Elasticsearch scope, and stricter Microsoft Graph traversal validation. These changes narrow what the system is willing to call a supported negative rather than expanding the claim.</p>
+    <p>It also added explicit <span class="identifier">evidenceAnchored</span> propagation, machine-readable source context, context-bound proposition binding, separate findings for grounding drift and profile substitution, fail-closed Elasticsearch scope, and stricter Microsoft Graph traversal validation. These checks require stronger evidence before the verifier admits a negative claim.</p>
 
     <h2>Result</h2>
-    <div class="callout">
-      <p><strong>ClosureProbe turns a negative claim from a terminal string into an auditable evidence path.</strong> Within its declared profiles and supplied observable traces, it can determine whether the exact bounded negative remained anchored and identify the first observed boundary where that support was lost, substituted, mutated, or exceeded.</p>
-    </div>
-    <p>The contribution here is not the familiar statement that absence requires adequate search. It is the executable composition: producer-specific closure semantics, receiver reconstruction, independent bindings, anchor propagation, and first-boundary localization in one falsifiable system.</p>
+    <p><strong>ClosureProbe turns a negative claim from a terminal string into an auditable evidence path.</strong> Within its declared profiles and supplied observable traces, it can determine whether the exact bounded negative remained anchored and identify the first observed boundary where that support was lost, substituted, mutated, or exceeded.</p>
+    <p>The implementation combines producer-specific completion rules, receiver reconstruction, independent bindings and anchor propagation to locate the first observed boundary where a negative claim loses its evidentiary basis.</p>
 
     <h2>Where the system stops</h2>
-    <p>ClosureProbe analyzes supplied observable traces. It does not automatically intercept hidden transforms, prove that the producer told the truth, authenticate the declared authority context, establish freshness beyond the supplied observation, infer semantic equivalence between different queries, or prove world-level nonexistence. It does not certify legal compliance, security, eligibility, medical correctness, or the safety of a downstream action.</p>
-    <p>A hidden boundary is a visibility limit, not an implicit pass. Canonical JSON digests establish normalized identity of supplied material, not byte-level authenticity or chain of custody. Those properties require separate evidence such as signatures, authenticated logs, timestamps, or retained transport artifacts.</p>
+    <p>ClosureProbe analyzes the supplied observable traces. Hidden transformations, producer authenticity, authority context, subsequent freshness, equivalence between different queries and world-level absence require separate evidence. Legal compliance, security, eligibility, medical correctness and downstream action safety remain outside the profile.</p>
+    <p>A hidden boundary leaves the corresponding part of the trace unverified. Canonical JSON digests establish the normalized identity of supplied material; authenticity and chain of custody require separate evidence. Those properties require separate evidence such as signatures, authenticated logs, timestamps, or retained transport artifacts.</p>
 
     <h2>Frozen release record</h2>
     <dl class="spec-grid">

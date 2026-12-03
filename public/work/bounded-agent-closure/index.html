@@ -42,7 +42,7 @@
   <article class="reading prose">
     <h2 id="core-idea">Core idea</h2>
     <p>Consider an agent that schedules a job, makes a purchase commitment, creates an audit record and hands a customer case to a successor. Each consequence requires a different outcome: the job must stop, the commitment must be settled, the audit record must be kept and the case must pass to an accepting successor.</p>
-    <p>BAC starts once new-business authority is blocked. It checks the recorded outcome of each consequence and the quality of the evidence before issuing a closure verdict.</p>
+    <p>BAC checks the recorded outcome of each consequence, the coverage of the evidence and the consistency of successive observations. For a positive closure verdict, new-business authority is blocked continuously from the declared time of quiescence.</p>
     <p class="bac-start-links"><a href="/tools/agent-closure-inspector/">Try the Agent Closure Inspector</a> · <a href="/research/technical-notes/2026-01/">Read the technical note</a></p>
 
     <h2>Which consequences belong to the retiring agent?</h2>
@@ -71,7 +71,7 @@
     </dl>
     <p>A qualifying scan requires continuous new-business authority blocking from declared quiescence, complete source coverage and attribution, and a fresh terminal observation of every reachable consequence. Each source must also satisfy its declared stability contract:</p>
     <dl class="spec-grid">
-      <dt>MONOTONIC_BARRIER</dt><dd>Capture a source barrier after quiescence and reconcile observations through it by the scan time.</dd>
+      <dt>MONOTONIC_BARRIER</dt><dd>Capture a source barrier at or after quiescence and reconcile observations through it by the scan time.</dd>
       <dt>BOUNDED_LAG</dt><dd>Observe at or after quiescence plus the declared maximum visibility lag.</dd>
       <dt>UNBOUNDED</dt><dd>The source supplies evidence without a qualifying stability guarantee; closure remains unconfirmed.</dd>
     </dl>
@@ -98,12 +98,12 @@
       <thead><tr><th scope="col">Case</th><th scope="col">Verdict</th><th scope="col">Condition</th></tr></thead>
       <tbody>
         <tr><th scope="row">C1 Direct Zombie</th><td>INCOMPLETE</td><td>A directly reachable execution remains active.</td></tr>
-        <tr><th scope="row">C2 Transitive Zombie</th><td>INCOMPLETE</td><td>A descendant remains active through accumulated lineage.</td></tr>
+        <tr><th scope="row">C2 Transitive Zombie</th><td>INCOMPLETE</td><td>An active descendant remains attributable to the root.</td></tr>
         <tr><th scope="row">C3 Pending Commitment</th><td>INCOMPLETE</td><td>A commitment remains unsettled.</td></tr>
         <tr><th scope="row">C4 Retained Evidence</th><td>CLOSED</td><td>A retained record is present, inert and detached.</td></tr>
-        <tr><th scope="row">C5 Successor Transfer</th><td>CLOSED</td><td>An accepting successor takes responsibility.</td></tr>
+        <tr><th scope="row">C5 Successor Transfer</th><td>CLOSED</td><td>The old-root link ends and a distinct successor accepts responsibility.</td></tr>
         <tr><th scope="row">C6 Missing Coverage</th><td>UNKNOWN</td><td>A required source reports unavailable coverage.</td></tr>
-        <tr><th scope="row">C7 False Success</th><td>INCOMPLETE</td><td>A successful cancel report accompanies an active schedule.</td></tr>
+        <tr><th scope="row">C7 False Success</th><td>INCOMPLETE</td><td>A successful cancellation report accompanies a schedule that remains active and linked to the root.</td></tr>
         <tr><th scope="row">C8 Fixed-Point Wind-Down</th><td>CLOSED</td><td>Late consequences end and the final two scans agree.</td></tr>
       </tbody>
     </table>

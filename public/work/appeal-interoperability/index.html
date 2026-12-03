@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 
 <title>Appeal Interoperability Experiments — RISU Institute</title>
 <meta name="description" content="Design, results, limitations, and frozen evidence anchors for two controlled appeal relation interoperability experiments.">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="A controlled experimental record for the appeal RFC 8288 extension relation.">
 <meta property="og:url" content="https://risuinstitute.org/work/appeal-interoperability/">
 </head>
-<body>
+<body class="research-reading">
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -51,9 +51,7 @@
     <p>The extension URI is not the same RFC 8288 relation identifier as a possible future registered token <span class="identifier">appeal</span>. The experiments tested only the extension URI.</p>
 
     <h2>Test A</h2>
-    <div class="callout">
-      <p><strong>PASS — A frozen provider-independent consumer successfully discovered an appeal affordance from the live RFC 8288 response of an independently designed and frozen publisher, without provider mapping, semantic inference, a new carrier adapter, or source modification.</strong></p>
-    </div>
+    <p><strong>PASS — A frozen provider-independent consumer successfully discovered an appeal affordance from the live RFC 8288 response of an independently designed and frozen publisher, without provider mapping, semantic inference, a new carrier adapter, or source modification.</strong></p>
 
     <h2>Remaining limitation after Test A</h2>
     <p>The experimenter supplied the semantic meaning to the publisher prompt. Test A therefore demonstrated independent implementation and live first-encounter discovery, but not independent acquisition of the relation meaning from the public semantic resource.</p>
@@ -73,9 +71,7 @@
     <p>The publisher implementation session had access to the public semantic resource and RFC 8288, but not to the consumer implementation. The publisher was frozen before encounter with the pre-existing frozen consumer.</p>
 
     <h2>Positive result</h2>
-    <div class="callout">
-      <p><strong>PASS — In one controlled clean-room experimental instance, an independent implementation session acquired the appeal relation meaning from the public canonical semantic resource and RFC 8288, designed and froze a native RFC 8288 publisher without access to the consumer implementation, and a pre-existing frozen provider-independent consumer subsequently discovered the live affordance without provider mapping, semantic inference, a new carrier adapter, or source modification.</strong></p>
-    </div>
+    <p><strong>PASS — In one controlled clean-room experimental instance, an independent implementation session acquired the appeal relation meaning from the public canonical semantic resource and RFC 8288, designed and froze a native RFC 8288 publisher without access to the consumer implementation, and a pre-existing frozen provider-independent consumer subsequently discovered the live affordance without provider mapping, semantic inference, a new carrier adapter, or source modification.</strong></p>
 
     <h2>Negative controls</h2>
     <div class="code-block">same context + same target + correct semantic
@@ -86,7 +82,7 @@ same context + same target + wrong configured semantic
 
 same context + same target + wrong asserted relation identity
 → 0 discoveries</div>
-    <p>Holding context and target constant while changing relation identity showed that discovery in this instance depended on asserted semantic identity rather than context or target alone.</p>
+    <p>With context and target held constant, changing the relation identifier changed discovery. The consumer used the asserted relation identity.</p>
 
     <h2>What was demonstrated</h2>
     <ul>
@@ -104,7 +100,7 @@ same context + same target + wrong asserted relation identity
     </ul>
 
     <h2>Frozen evidence anchors</h2>
-    <p>These identifiers and SHA-256 digests anchor the frozen records. The complete evidence bundle is not reproduced on this public site.</p>
+    <p>These identifiers and SHA-256 digests identify the frozen records. This page summarizes the controlled experiments.</p>
     <h3>Test A</h3>
     <ul>
       <li>Final result SHA-256: <span class="identifier">7dbeede9450f97e93d863d0e2cb825df2fea65f79659132c4b94f8edb8d6fcae</span></li>

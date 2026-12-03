@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 <title>Native++ v0.2 | RISU Institute</title>
 <meta name="description" content="A frozen RISU experimental record testing whether a consequence-evidence substrate can reuse a platform-native signed proof without rebuilding the same facts or expanding its generic semantics.">
 <link rel="canonical" href="https://risuinstitute.org/work/native-plus/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="A focused experiment on admitting GitHub release attestations into a frozen consequence-evidence substrate.">
 <meta property="og:url" content="https://risuinstitute.org/work/native-plus/">
 </head>
-<body>
+<body class="research-reading">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="RISU Institute home">
@@ -40,9 +40,7 @@
   </section>
 
   <article class="reading prose">
-    <div class="callout">
-      <p><strong>Primary result: PASS, within a narrow scope.</strong> In the tested GitHub release case, a native signed attestation supplied the exact release and asset bindings the consequence layer needed. RISU admitted that proof without adding a new generic abstraction or rebuilding the same facts through a larger evidence path.</p>
-    </div>
+    <p><strong>Primary result: PASS, within a narrow scope.</strong> In the tested GitHub release case, a native signed attestation supplied the exact release and asset bindings the consequence layer needed. RISU admitted that proof without adding a new generic abstraction or rebuilding the same facts through a larger evidence path.</p>
 
     <h2>The idea in plain language</h2>
     <p>Verification systems often grow by adding one more API call, one more digest check, one more source of metadata, and one more rule for combining them. That can be necessary. But sometimes the platform already produces a stronger proof that binds the facts we care about.</p>
@@ -67,7 +65,7 @@ pinned GitHub verifier
 → existing typed evidence
 → unchanged generic claim evaluation</div>
 
-    <p>The shorter path is not automatically better. It is acceptable only when the native proof really covers the facts the consequence claim needs. Anything outside that signed scope still has to be established separately.</p>
+    <p>Reuse is appropriate when the native proof covers every fact required by the consequence claim. Facts outside the signed scope require separate evidence.</p>
 
     <h2>Experimental setup</h2>
     <p>The successful primary used a fresh GitHub CLI release target. The expected release commit and selected asset digest were fixed before the signed attestation was consumed.</p>
@@ -88,7 +86,7 @@ pinned GitHub verifier
       <li><strong>Cryptographic verification:</strong> did GitHub's verifier accept the signed attestation?</li>
       <li><strong>Semantic admission:</strong> did the verified statement use a schema we had explicitly audited, and did it bind the exact facts our claims required?</li>
     </ul>
-    <p>The experiment accepted only the audited in-toto release predicate versions <span class="identifier">v0.1</span> and <span class="identifier">v0.2</span>. An unknown future schema would be treated as unsupported rather than guessed into compatibility. The decoded DSSE payload also had to match the verifier-returned statement exactly before any consequence-relevant facts were admitted.</p>
+    <p>The experiment accepted only the audited in-toto release predicate versions <span class="identifier">v0.1</span> and <span class="identifier">v0.2</span>. An unknown future schema is classified as unsupported. The decoded DSSE payload also had to match the verifier-returned statement exactly before any consequence-relevant facts were admitted.</p>
 
     <h2>A constraint set before the result</h2>
     <p>The experiment was not allowed to make the GitHub case fit by inventing new generic machinery after seeing the answer. Five generic surfaces were precommitted to remain unchanged.</p>
@@ -120,20 +118,16 @@ N4  Selected asset is bound to intended SHA-256         PASS</div>
     <h3>Wrong release</h3>
     <p>The authentic <span class="identifier">v2.100.0</span> asset was checked against release <span class="identifier">v2.96.0</span>. Verification rejected it because the asset digest was not a subject of the wrong release's attestation.</p>
 
-    <div class="callout">
-      <p><strong>Both controls behaved as required.</strong> The valid target passed, while a one-byte mutation and a valid asset paired with the wrong release were rejected.</p>
-    </div>
+    <p><strong>Both controls behaved as required.</strong> The valid target passed, while a one-byte mutation and a valid asset paired with the wrong release were rejected.</p>
 
     <h2>What the result means</h2>
     <p>The result is useful because the consequence layer did not need to become a second GitHub verifier. It could recognize that GitHub's native proof was already stronger for these exact facts, admit that proof under a declared policy, and keep the rest of the generic machinery unchanged.</p>
     <p>In architectural terms, this is a small example of evidence-topology collapse: several weaker reconstruction steps can disappear when one stronger proof already covers the same obligation.</p>
 
-    <div class="callout">
-      <p><strong>Supported conclusion:</strong> when a platform-native signed proof already binds the exact facts required by a consequence claim, a frozen consequence-evidence substrate can reuse that proof instead of independently rebuilding those same facts from weaker evidence planes.</p>
-    </div>
+    <p><strong>Supported conclusion:</strong> when a platform-native signed proof already binds the exact facts required by a consequence claim, a frozen consequence-evidence substrate can reuse that proof instead of independently rebuilding those same facts from weaker evidence planes.</p>
 
     <h2>What the result does not mean</h2>
-    <p>This was deliberately a narrow checkpoint. It does not show that platform attestations solve consequence verification in general.</p>
+    <p>The checkpoint evaluates one release and asset binding under the tested attestation schemas.</p>
     <ul>
       <li>It does not establish cross-provider semantic-labor amortization.</li>
       <li>It does not show that provider-specific binding work is trivial.</li>
@@ -148,7 +142,7 @@ N4  Selected asset is bound to intended SHA-256         PASS</div>
     <h2>Why the failed runs matter</h2>
     <p>The successful primary came after two failures, and both are kept in the record because they changed the design in useful ways.</p>
     <p>Run <span class="identifier">33805476200</span> stopped before primary observation because archive identity and executable identity had been conflated. Run <span class="identifier">33806977992</span> reached its then-primary target but exposed a stale release-predicate schema assumption after cryptographic verification.</p>
-    <p>That second target was not recycled into the successful result. Native++ v0.2 selected a fresh primary instead. The earlier runs remain failures and explain why the successful version treats verifier identity, schema admission, and consequence evidence as separate concerns.</p>
+    <p>Native++ v0.2 selected a fresh primary after the unsuccessful second target. The earlier runs remain failures and explain why the successful version treats verifier identity, schema admission, and consequence evidence as separate checks.</p>
 
     <h2>Frozen evidence anchors</h2>
     <p>The public page keeps the result readable. The deeper archival record preserves the exact identities needed to trace it back to the experiment.</p>
@@ -160,7 +154,7 @@ N4  Selected asset is bound to intended SHA-256         PASS</div>
       <dt>Post-hoc audit SHA-256</dt><dd class="identifier">5f25db28abce3693e76bf660594318669b06012744982870ca9964ea59ab319e</dd>
     </dl>
 
-    <p>The raw execution ZIPs are not duplicated on the website. They remain identified by exact digests, while the public page presents the experimental question, result, limits, and reproducibility-relevant anchors in a form that can be read without navigating the repository first.</p>
+    <p>The raw execution ZIPs remain identified by their exact digests. The public record summarizes the experiment and links its reproducibility materials.</p>
 
     <h2>Deeper record</h2>
     <div class="reference-list">

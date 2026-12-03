@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
+<link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-research-20261203">
 <title>OpenAPI to MCP Problem Semantics | RISU Institute</title>
 <meta name="description" content="A bounded experimental profile testing whether RFC 9457 Problem Details remain machine-addressable when OpenAPI-described APIs are translated into MCP tools.">
 <link rel="canonical" href="https://risuinstitute.org/work/problem-semantics/">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="A 12-case experiment on whether machine-readable Problem Details survive OpenAPI-to-MCP translation without silent semantic loss or unsupported gain.">
 <meta property="og:url" content="https://risuinstitute.org/work/problem-semantics/">
 </head>
-<body>
+<body class="research-reading">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="RISU Institute home">
@@ -40,19 +40,17 @@
   </section>
 
   <article class="reading prose">
-    <div class="callout">
-      <p><strong>Frozen result:</strong> all 11 in-scope cases were classified as LOSS for each of three tested translation architectures. A constructive mapping over the tested official MCP 2026-07-28 client/server path preserved all 11, and a fresh-install RC1 reproduction produced the same preserving result.</p>
-    </div>
+    <p><strong>Frozen result:</strong> all 11 in-scope cases were classified as LOSS for each of three tested translation architectures. A constructive mapping over the tested official MCP 2026-07-28 client/server path preserved all 11, and a fresh-install RC1 reproduction produced the same preserving result.</p>
 
     <h2>What is being preserved?</h2>
-    <p>HTTP status codes are useful, but they do not fully describe an application error. RFC 9457 Problem Details gives an API a standard machine-readable object for carrying the identity of a problem, a particular occurrence, human-facing text, an optional body status, and application-specific extension data.</p>
+    <p>HTTP status codes classify responses; application errors can carry additional machine-readable meaning. RFC 9457 Problem Details gives an API a standard machine-readable object for carrying the identity of a problem, a particular occurrence, human-facing text, an optional body status, and application-specific extension data.</p>
     <p>Those distinctions can matter to software. Two failures may share the same HTTP status but represent different problem types. An <span class="identifier">instance</span> can identify one occurrence. Nested extensions can carry validation details. The HTTP response might report 502 while the Problem Details body contains <span class="identifier">status: 503</span>. Human text may be localized while the machine identity remains the same.</p>
     <p>If translation keeps only “the call failed,” or places the original object inside diagnostic prose that software must read heuristically, the error has not been preserved in the sense tested here. The profile requires the source semantics to remain deterministically recoverable by a machine without natural-language interpretation.</p>
 
     <h2>The rule</h2>
     <p class="definition">No silent loss + no unsupported gain.</p>
-    <p>A representation may change on the way to MCP. Exact source bytes do not need to survive. What matters is that the semantics exercised by the profile remain machine-addressable and that the translator does not add machine claims the source did not support.</p>
-    <p>The rule is carrier-neutral. Structured content, metadata, an explicitly typed embedded serialization, or another unambiguous machine carrier can qualify. JSON-looking text in an error message does not qualify merely because a person or an LLM could reconstruct it.</p>
+    <p>The target can use a different representation if machines can recover the exercised source semantics exactly and every new machine-readable assertion has a source basis.</p>
+    <p>The rule is carrier-neutral. Structured content, metadata, an explicitly typed embedded serialization, or another unambiguous machine carrier can qualify. Text in an error message qualifies only through an unambiguous machine-readable representation meeting the profile.</p>
 
     <h2>The frozen 12-case profile</h2>
     <p>The corpus was fixed around distinctions that matter to machine consumers of Problem Details. It checks:</p>
@@ -83,7 +81,7 @@ RC1 fresh-install reproduction                            11         0        0 
 
     <h3>CNOE openapi-mcp-codegen</h3>
     <p>The frozen target was pinned at commit <span class="identifier">d0d9e1d848c5705d9bfb1f58a82a7e653c9c85c2</span>. Its generated API client retained the upstream non-2xx JSON internally under <span class="identifier">details</span>. The generated MCP tool then discarded those details and returned a generic structured error before the MCP result boundary.</p>
-    <p>The generated server uses FastMCP as a runtime dependency, so these are not presented as two completely independent MCP runtimes. The CNOE loss observed here was localized earlier, in generated translation code before that runtime boundary.</p>
+    <p>The generated server and FastMCP target share a runtime dependency. The CNOE loss observed here was localized earlier, in generated translation code before that runtime boundary.</p>
 
     <h3>nihal1294/openapi-to-mcp</h3>
     <p>The frozen target was pinned at commit <span class="identifier">e5fbb3524384f7dd3367cec3b02b7982cddac614</span>. It exposed richer structured error metadata, but the source Problem Details semantics exercised by the profile still could not be recovered through the accepted machine carriers. Structured target errors, by themselves, were therefore not enough.</p>
@@ -96,12 +94,10 @@ RC1 fresh-install reproduction                            11         0        0 
 
     <h2>Fresh-install reproduction</h2>
     <p>RC1 repeated the constructive path from a fresh exact-lock dependency materialization and rebuild. It began without prior <span class="identifier">node_modules</span> or compiled output, used a new empty npm cache, started fresh fixture, server, and client processes, negotiated MCP <span class="identifier">2026-07-28</span>, and again produced 11 PRESERVED, 0 LOSS, 0 INVENTED, and 1 NOT_APPLICABLE. The text-only demotion control remained LOSS.</p>
-    <p>The fresh run strengthens reproducibility of that constructive existence result. It is not another sampled translator and does not turn one clean-room reproduction into a cross-platform or multi-laboratory result.</p>
+    <p>The fresh installation reproduced the constructive result under the recorded environment. The evaluation still covers the same three translator targets and one clean-room reproduction.</p>
 
     <h2>Result</h2>
-    <div class="callout">
-      <p><strong>For the frozen profile tested here, semantic loss is not forced by the tested MCP carrier capacity.</strong></p>
-    </div>
+    <p><strong>For the frozen profile tested here, semantic loss is not forced by the tested MCP carrier capacity.</strong></p>
     <p>The constructive control shows that the exercised RFC 9457 semantics can cross the tested official MCP protocol boundary while remaining machine-addressable. The losses observed in the three translator targets therefore are not explained by an inability of that tested MCP data model and SDK path to carry the same semantics.</p>
 
     <h2>Where the profile stops</h2>
@@ -118,6 +114,9 @@ RC1 fresh-install reproduction                            11         0        0 
       <dt>Release ZIP SHA-256</dt><dd class="identifier">f1a7dbddbeecb1cee1cdc84f34ff89b99c653267a10cfb51ebc8bfdf4df9b158</dd>
       <dt>Status</dt><dd>Experimental release candidate</dd>
     </dl>
+
+    <h2>Related research</h2>
+    <p><a href="/work/http-mcp-method-inference/">HTTP→MCP Method-Inference Soundness</a> tests the guarantees inferred from HTTP methods. <a href="/work/projection-assurance/">Projection Assurance</a> connects interface semantics to the operation's declared consequences.</p>
 
     <h2>Source record</h2>
     <div class="reference-list">

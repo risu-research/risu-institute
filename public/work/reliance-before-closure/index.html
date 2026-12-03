@@ -75,7 +75,7 @@ stable VIOLATED:   SUPPORTED iff Cₐ &lt; M</div>
 
     <h2>SUPPORTED is not permission or reservation</h2>
     <p>The relying function returns only <span class="identifier">SUPPORTED</span>, <span class="identifier">REQUALIFY</span>, or <span class="identifier">NOT_APPLICABLE</span>. Every output explicitly states that authorization and reservation were not inferred.</p>
-    <p>The concurrency control shows how this works. Two one-slot actions can each be semantically within the same one-slot stability margin when evaluated independently. Both assessments concern the same available slot. At commit time the authoritative Kubernetes quota admitted one action and rejected the other.</p>
+    <p>The concurrency control shows how this works. Two one-slot actions can each be semantically within the same one-slot stability margin when evaluated independently. Both assessments refer to the same available slot. At commit time the authoritative Kubernetes quota admitted one action and rejected the other.</p>
     <p>Reliance answers a semantic applicability question. The authoritative system still controls authorization, coordination, admission, and commit success.</p>
 
     <h2>The Kubernetes commissioning</h2>
@@ -115,7 +115,7 @@ later broader workflow closure</div>
     </dl>
 
     <h2>Relationship to broader closure and neighboring systems</h2>
-    <p>Broader closure asks whether the workflow has reached its own terminal condition. Reliance Before Closure asks whether a smaller, claim-specific boundary has already become sufficient for a downstream machine. If that boundary cannot be qualified, waiting for broader closure remains a valid fallback. Waiting for broader closure remains an available decision.</p>
+    <p>Broader closure asks whether the workflow has reached its own terminal condition. Reliance Before Closure asks whether a smaller, claim-specific boundary has already become sufficient for a downstream machine. If that boundary cannot be qualified, the relying party can wait for broader closure.</p>
     <p>The work draws on runtime verification, relative information completeness, coordination avoidance, assume/guarantee reasoning, attestation architectures and action-governance systems.</p>
     <p>Its narrower engineering result is an executable handoff between heterogeneous operational evidence, an explicitly qualified unresolved-future boundary, a claim-specific stability result, a separately qualified action-effect bound, and a provider-blind relying party.</p>
 

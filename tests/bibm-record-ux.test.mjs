@@ -34,3 +34,13 @@ test("BIBM record retains evidence but uses a modest title and paper-style table
   assert.ok(html.includes("style.css?v=20261125-editorial-navy"));
   assert.ok((await read("public/index.html")).includes('href="/assets/style.css?v='));
 });
+
+ test("BIBM links the current archive while retaining the original citation and layout distinction", async () => {
+  const html = await read("public/research/conference-papers/bibm-2026-p283/index.html");
+  const ledger = await read("public/research/index.html");
+  assert.ok(html.includes('href="https://doi.org/10.5281/zenodo.24961424"'));
+  assert.ok(html.includes('href="https://doi.org/10.5281/zenodo.24057242"'));
+  assert.ok(ledger.includes('href="https://doi.org/10.5281/zenodo.24961424"'));
+  assert.ok(html.includes("Only one had a positive-area layout rectangle"));
+  assert.ok(html.includes("does not reconstruct what visitors saw at the time"));
+});

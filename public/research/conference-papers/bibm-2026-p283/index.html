@@ -7,17 +7,17 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
 <title>When Trial Data Portals Move: Cross-Sponsor Policy Mismatches | RISU Institute</title>
-<meta name="description" content="Accepted IEEE BIBM 2026 poster paper P283 on cross-sponsor policy attribution in historical clinical-trial data portal pages, with independently runnable Common Crawl evidence.">
+<meta name="description" content="IEEE BIBM 2026 research on sponsor-policy attribution in archived clinical-trial data portals, with reproducible source comparisons and browser layout observations.">
 <link rel="canonical" href="https://risuinstitute.org/research/conference-papers/bibm-2026-p283/">
 <meta name="citation_title" content="When Trial Data Portals Move: Cross-Sponsor Policy Mismatches">
 <meta name="citation_author" content="Moon Hwan Lee">
 <meta name="citation_conference_title" content="2026 IEEE International Conference on Bioinformatics and Biomedicine">
 <meta property="og:type" content="article">
 <meta property="og:title" content="When Trial Data Portals Move: Cross-Sponsor Policy Mismatches">
-<meta property="og:description" content="Accepted IEEE BIBM 2026 poster paper P283. Dated historical web records support three cross-sponsor policy attribution cases.">
+<meta property="og:description" content="Three cross-sponsor policy matches in archived clinical-trial data portals, with source verification and browser replay data.">
 <meta property="og:url" content="https://risuinstitute.org/research/conference-papers/bibm-2026-p283/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CreativeWork","name":"When Trial Data Portals Move: Cross-Sponsor Policy Mismatches","author":{"@type":"Person","name":"Moon Hwan Lee","affiliation":{"@type":"Organization","name":"RISU Institute"}},"description":"Accepted poster paper P283, IEEE BIBM 2026; conference proceedings forthcoming.","url":"https://risuinstitute.org/research/conference-papers/bibm-2026-p283/"}
+{"@context":"https://schema.org","@type":"CreativeWork","name":"When Trial Data Portals Move: Cross-Sponsor Policy Mismatches","author":{"@type":"Person","name":"Moon Hwan Lee","affiliation":{"@type":"Organization","name":"RISU Institute"}},"description":"Accepted paper P283, IEEE BIBM 2026; conference proceedings forthcoming. Research artifacts include archived source comparisons and browser layout observations.","url":"https://risuinstitute.org/research/conference-papers/bibm-2026-p283/"}
 </script>
 </head>
 <body class="bibm-record">
@@ -32,7 +32,7 @@
   <p class="publication-affiliation">RISU Institute · Research record</p>
   <nav class="publication-actions" aria-label="Research resources">
     <a class="publication-action publication-action-primary" href="https://github.com/risu-research/csdr-policy-attribution-repro">Reproduce the findings <span aria-hidden="true">→</span></a>
-    <a class="publication-action" href="https://doi.org/10.5281/zenodo.24057242">Archived software v1.0.0 <span aria-hidden="true">→</span></a>
+    <a class="publication-action" href="https://doi.org/10.5281/zenodo.24961424">Research archive v1.1.0 <span aria-hidden="true">→</span></a>
     <a class="publication-action" href="https://www3.cs.stonybrook.edu/~bibm2026/">Conference website <span aria-hidden="true">→</span></a>
   </nav>
   <dl class="publication-meta">
@@ -44,7 +44,7 @@
 <article class="reading prose publication-reading">
   <section aria-labelledby="overview-heading">
     <h2 id="overview-heading">When the page still works, whose policy does it carry?</h2>
-    <p>When clinical-trial sponsors move data requests to a new portal, their older pages can remain in circulation. In three historical ClinicalStudyDataRequest (CSDR) pages, the transition notice identified the expected sponsor, but the policy body matched a different company. A reader could reach a working page and still encounter the wrong sponsor's access conditions.</p>
+    <p>When clinical-trial sponsors move data requests to a new portal, their older pages can remain in circulation. In three historical ClinicalStudyDataRequest (CSDR) pages, the transition notice identified the expected sponsor, but the policy body matched a different company. The archived HTML could therefore associate a working request route with policy text belonging to another sponsor.</p>
     <p>The study grew out of a route audit following 14 trial records across five sponsors. Tracking where older listings and request instructions led brought a second question into view: whether the policy attached to a sponsor page came from that sponsor. Archived source comparisons became the central evidence for the paper.</p>
   </section>
   <section aria-labelledby="evidence-heading" class="bibm-evidence-section">
@@ -67,14 +67,19 @@
       <figcaption><span class="bibm-table-label">Note.</span> Counts refer to exact paragraph matches after text normalization. None of the six selected other-sponsor controls had a complete match. The captures span different dates. The repository contains the individual dates and comparison rules.</figcaption>
     </figure>
   </section>
+  <section aria-labelledby="layout-heading">
+    <h2 id="layout-heading">From archived HTML to browser layout</h2>
+    <p>A supplementary browser audit replayed the same 15 archived responses in Chromium with JavaScript enabled and disabled. Eleven policy lists had a computed display value of <code>none</code>. Three had <code>display:block</code> but no layout rectangle because an ancestor element was hidden. Only one had a positive-area layout rectangle. Both JavaScript settings produced the same layout classification.</p>
+    <p>All six captures in the three matched policy pairs lacked layout rectangles in the local replay. The distinction matters when extracting policy information from archived HTML. Historical external scripts and styles were unavailable, so the replay does not reconstruct what visitors saw at the time.</p>
+  </section>
   <section aria-labelledby="meaning-heading">
     <h2 id="meaning-heading">Why attribution matters</h2>
-    <p>A transition notice may point to the right destination while a policy underneath it describes someone else's eligibility rules, release timing, or data scope. Those details matter to researchers planning a request. The cases suggest checking whether the named sponsor, policy text, and request route agree, even when the link itself works.</p>
+    <p>A transition notice may point to the intended request route while the underlying HTML contains another sponsor's eligibility rules, release timing or data scope. Checking the sponsor, policy issuer and request route together helps identify inconsistencies that a link check alone would miss.</p>
   </section>
   <section aria-labelledby="reproduce-heading">
     <h2 id="reproduce-heading">A record others can verify</h2>
-    <p>The <a href="https://github.com/risu-research/csdr-policy-attribution-repro">reproduction package</a> contains the public WARC coordinates, hashes, comparison scripts, tests, and expected outputs. Its frozen <a href="https://doi.org/10.5281/zenodo.24057242">Zenodo v1.0.0 archive</a> supplies a version-specific citation. Original third-party web pages are retrieved from Common Crawl when the checks run.</p>
-    <p>The earlier trial-route ledger and exploratory page comparisons remain available as context. The 15 preserved WARC coordinates support the exact historical replays. The findings apply to policy attribution on the selected pages. Platform-wide rates and individual request outcomes require separate evidence.</p>
+    <p>The <a href="https://github.com/risu-research/csdr-policy-attribution-repro">reproduction package</a> contains the public WARC coordinates, hashes, comparison scripts, tests, and expected outputs. The <a href="https://doi.org/10.5281/zenodo.24961424">v1.1.0 archive</a> adds 30 browser replay observations, their verification code and the recorded environment. The <a href="https://doi.org/10.5281/zenodo.24057242">original v1.0.0 archive</a> remains available for the source comparisons. Original third-party web pages are retrieved from Common Crawl when the checks run.</p>
+    <p>The earlier trial-route ledger and exploratory page comparisons remain available as context. The 15 preserved WARC coordinates permit retrieval and verification of the original responses. The findings apply to policy attribution on the selected pages. Platform-wide rates and individual request outcomes require separate evidence.</p>
   </section>
   <section aria-labelledby="publication-heading" class="bibm-publication-note">
     <h2 id="publication-heading">Publication record</h2>

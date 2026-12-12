@@ -12,5 +12,5 @@ test("December research records preserve institutional copy, scope and publicati
  assert.match(pubs,/19 of 63 submissions, including 13 regular research papers/);
  assert.doesNotMatch(home,/Lightning talk selected|Poster paper accepted|Quito \(online\)/);
  assert.match(pubs,/openreview\.net\/forum\?id=qoOSn6TFQj/);
- assert.equal((data.match(/"@type":"Dataset"/g)||[]).length,2);
+ assert.equal((data.match(/"@type":"Dataset"/g)||[]).length,3);
 });

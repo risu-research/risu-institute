@@ -7,14 +7,15 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy-dataflow">
 <title>Research Data | RISU Institute</title>
-<meta name="description" content="Research datasets on public administrative records, including the RISUAP Colorado Administrative Event Series and Federal AI Safeguard Response Profiles.">
+<meta name="description" content="Research datasets on administrative records, AI safeguard reporting and software evidence.">
 <link rel="canonical" href="https://risuinstitute.org/data/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Research Data | RISU Institute">
-<meta property="og:description" content="Research datasets on Colorado administrative records and U.S. federal AI safeguard disclosures, published in Harvard Dataverse.">
+<meta property="og:description" content="Research datasets on public administration, AI safeguard reporting and software evidence, published in Harvard Dataverse.">
 <meta property="og:url" content="https://risuinstitute.org/data/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"RISUAP Colorado Administrative Event Series, 2018–2026","description":"Seven research tables covering administrative activity, counting units, registry editions, join coverage and source provenance, prepared from 10,089,541 Colorado business registry transaction rows.","identifier":"10.7910/DVN/GYY4TM","url":"https://doi.org/10.7910/DVN/GYY4TM","temporalCoverage":"2018-01-01/2026-11-16","spatialCoverage":{"@type":"Place","name":"Colorado, United States"},"includedInDataCatalog":{"@type":"DataCatalog","name":"Harvard Dataverse","url":"https://dataverse.harvard.edu/"},"isBasedOn":["https://data.colorado.gov/d/casm-dbbj","https://data.colorado.gov/d/4ykn-tg5h"],"datePublished":"2026-11-25","version":"1.0","distribution":[{"@type":"DataDownload","name":"Canonical CSV tables","encodingFormat":"application/zip","contentUrl":"https://dataverse.harvard.edu/api/access/datafile/14474231"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Federal AI Safeguard Response Profiles: Coded High-Impact AI Use Cases from the 2025 U.S. Federal Inventory","description":"A coded dataset of eight published safeguard responses for 227 deployed, high-impact AI inventory entries, with a selection ledger, pairwise comparisons, documentation and reproduction scripts.","identifier":"10.7910/DVN/MFSD31","url":"https://doi.org/10.7910/DVN/MFSD31","version":"2.0","spatialCoverage":{"@type":"Place","name":"United States"},"includedInDataCatalog":{"@type":"DataCatalog","name":"Harvard Dataverse","url":"https://dataverse.harvard.edu/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Evidence Handoff Benchmark: Task-Relative Software Evidence","description":"A development benchmark linking software evidence to task requirements, with 157 evaluation views and 361 reference verdicts across seven collections.","identifier":"10.7910/DVN/VYY0XH","url":"https://doi.org/10.7910/DVN/VYY0XH","version":"1.0","datePublished":"2026-12-08","includedInDataCatalog":{"@type":"DataCatalog","name":"Harvard Dataverse","url":"https://dataverse.harvard.edu/"},"distribution":[{"@type":"DataDownload","name":"Full dataset","encodingFormat":"application/zip","contentUrl":"https://dataverse.harvard.edu/api/access/datafile/14510961"},{"@type":"DataDownload","name":"Evaluation inputs","encodingFormat":"application/zip","contentUrl":"https://dataverse.harvard.edu/api/access/datafile/14510959"}]}</script>
 </head>
 <body class="risu-data-page">
 <header class="site-header"><div class="wrap header-inner">
@@ -22,7 +23,7 @@
   <nav class="nav" aria-label="Primary"><a href="/work/">Research</a><a href="/research/">Publications</a><a href="/tools/">Tools</a><a href="/data/" aria-current="page">Data</a><a href="/about/">About</a></nav>
 </div></header>
 <main>
-<section class="page-hero data-masthead"><div class="wrap"><p class="eyebrow">RISUAP</p><h1>Research data</h1><p class="page-lede">Administrative records for empirical research in public administration, law and information systems.</p></div></section>
+<section class="page-hero data-masthead"><div class="wrap"><p class="eyebrow">Research collections</p><h1>Research data</h1><p class="page-lede">Datasets for empirical research in public administration, law and software systems.</p></div></section>
 <section class="data-section wrap" id="colorado" aria-labelledby="colorado-title">
   <div class="data-overview">
     <div class="data-overview-main">
@@ -82,6 +83,20 @@
     <div class="data-overview-meta">
       <aside class="data-repository" aria-label="Repository and persistent identifier"><p class="section-kicker">Published in</p><a class="data-repository-name" href="https://doi.org/10.7910/DVN/MFSD31">Harvard Dataverse <span aria-hidden="true">↗</span></a><a class="identifier" href="https://doi.org/10.7910/DVN/MFSD31">10.7910/DVN/MFSD31</a><span class="data-release-version">Version 2.0</span><a class="text-link" href="https://doi.org/10.7910/DVN/MFSD31">Dataset and citation <span aria-hidden="true">↗</span></a></aside>
       <dl class="data-spec"><div><dt>Deployed, high-impact entries</dt><dd>227</dd></div><div><dt>Published safeguard responses</dt><dd>1,816</dd></div><div><dt>Source snapshot</dt><dd>14 April 2026</dd></div></dl>
+    </div>
+  </div>
+</section>
+<section class="data-section wrap" id="evidence-handoff-benchmark" aria-labelledby="ehb-title">
+  <div class="data-overview">
+    <div class="data-overview-main">
+      <div class="data-record-heading"><p class="eyebrow">Software evidence</p><h2 id="ehb-title">Evidence Handoff Benchmark</h2><p class="data-byline">RISU Institute · <time datetime="2026-12-08">8 December 2026</time></p></div>
+      <div class="data-summary"><p>When a software task is reported as complete, do the available files and records agree with what was requested? The Evidence Handoff Benchmark (EHB) pairs task requirements with Git records, CI archives, test reports and other software evidence. It includes 157 evaluation views and 361 reference verdicts across seven collections, drawing on 18 CI artifacts from seven open-source projects alongside controlled cases.</p><p>Thirteen matched pairs let researchers compare decisions based on original files with decisions based on extracted observations. The benchmark is designed for developing and testing software verification tools, coding agents and evidence-processing systems.</p><p>The full dataset includes the reference verdicts, source records and scoring tools. The evaluation-input package contains the same cases without the reference answers.</p></div>
+      <div class="data-resource-links"><a class="text-link" href="https://dataverse.harvard.edu/api/access/datafile/14510961">Full dataset (ZIP) <span aria-hidden="true">↓</span></a><a href="https://dataverse.harvard.edu/api/access/datafile/14510959">Evaluation inputs (ZIP)</a><a href="https://dataverse.harvard.edu/api/access/datafile/14510960">Data guide</a><a href="https://dataverse.harvard.edu/api/access/datafile/14510962">Quick start</a></div>
+      <p>Related research software <a href="/tools/#risu-probe-evidence">RISU Probe Evidence</a>.</p>
+    </div>
+    <div class="data-overview-meta">
+      <aside class="data-repository" aria-label="Repository and persistent identifier"><p class="section-kicker">Published in</p><a class="data-repository-name" href="https://doi.org/10.7910/DVN/VYY0XH">Harvard Dataverse <span aria-hidden="true">↗</span></a><a class="identifier" href="https://doi.org/10.7910/DVN/VYY0XH">10.7910/DVN/VYY0XH</a><span class="data-release-version">Version 1.0 · 4 public files</span><a class="text-link" href="https://doi.org/10.7910/DVN/VYY0XH">Dataset and citation <span aria-hidden="true">↗</span></a></aside>
+      <dl class="data-spec"><div><dt>Evaluation views</dt><dd>157</dd></div><div><dt>Reference verdicts</dt><dd>361</dd></div><div><dt>Collections</dt><dd>7</dd></div><div><dt>Matched evidence pairs</dt><dd>13</dd></div></dl>
     </div>
   </div>
 </section>

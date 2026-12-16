@@ -2,42 +2,307 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy"><link rel="stylesheet" href="/assets/research-ledger.css?v=20260904-v1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=20261125-editorial-navy">
 <title>Research | RISU Institute</title>
-<meta name="description" content="RISU Institute research on semantic identity and preservation, evidence qualification, reliance, finality, and consequence assurance in automated systems.">
+<meta name="description" content="RISU studies how agents follow rules, how software evidence affects research findings and how public institutions put legal safeguards into practice.">
 <link rel="canonical" href="https://risuinstitute.org/work/">
+<style>
+/* Research overview. Keep the shared masthead and site navigation. */
+.program { --space:clamp(32px,5vw,72px); padding:34px 0 46px; color:var(--text); }
+.program :is(h1,h2,h3,p,figure,dl,dd) { margin:0; }
+.program :is(h1,h2,h3) { color:var(--ink); font:500 1.2rem/1.25 var(--display); text-wrap:balance; }
+.program h1 { font-size:clamp(2rem,3.6vw,2.9rem); letter-spacing:-.025em; margin-bottom:10px; }
+.program p { line-height:1.62; text-wrap:pretty; }
+.program a { text-decoration:none; color:var(--accent); }
+.program a:hover { text-decoration:underline; }
+.program :is(a,summary):focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.program .split { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr); gap:var(--space); align-items:center; }
+.program .opening { padding-bottom:30px; }
+.program .opening p { font-size:1.04rem; max-width:62ch; }
+.program .areas { display:grid; align-self:end; gap:2px; font-size:.94rem; }
+.program .areas a { display:flex; align-items:baseline; gap:14px; padding:6px 0; }
+.program .areas a::after { content:"↓"; margin-left:auto; }
+.program .number { color:var(--muted); font:400 .79rem/1.5 var(--mono); letter-spacing:.04em; }
+.program .split > * { min-width:0; }
+.program .area { border-top:1px solid var(--line); padding:32px 0 35px; scroll-margin-top:16px; }
+.program .area:last-child { padding-bottom:0; }
+.program h2 { display:flex; align-items:baseline; gap:14px; font-size:clamp(1.56rem,2.4vw,2rem); color:var(--accent-strong); letter-spacing:-.014em; margin-bottom:20px; }
+.program .study h3 { font-size:clamp(1.31rem,1.9vw,1.57rem); margin-bottom:9px; }
+.program .links { display:flex; gap:7px 19px; flex-wrap:wrap; margin-top:12px; font-size:.9rem; }
+.program .links a::after { content:"\00a0→"; }
+.program .links a[href^="https"]::after { content:"\00a0↗"; }
+.program figure { background:#f3f6f9; padding:21px clamp(20px,2.1vw,32px); color:var(--ink); font-variant-numeric:tabular-nums; }
+.program figcaption { font-size:.86rem; margin-bottom:15px; color:var(--muted); }
+.program .sequence { display:grid; grid-template-columns:1fr auto 1fr; column-gap:9px; row-gap:7px; text-align:center; align-items:center; font-size:.93rem; }
+.program .sequence span { background:white; padding:7px 3px; }
+.program .sequence small { grid-column:1/-1; text-align:left; font-size:.81rem; color:var(--muted); }
+.program .sequence small:not(:first-child) { margin-top:5px; }
+.program .bars { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; font-size:.9rem; }
+.program .bars dt { grid-column:1/-1; }
+.program .bars dt:not(:first-child) { margin-top:7px; }
+.program .bars dd { display:grid; grid-template-columns:1fr 3ch; gap:14px; grid-column:1/-1; align-items:center; text-align:right; }
+.program .bars i { height:11px; background:#dfe6ed; }
+.program .bars i::before { content:""; display:block; height:100%; width:var(--length); background:#45658a; }
+.program .sources { display:grid; gap:13px; font-size:.94rem; line-height:1.45; }
+.program .sources dt { font-size:.81rem; color:var(--muted); margin-bottom:2px; }
+.program .related { align-items:start; margin-top:24px; }
+.program .related h3 { margin-bottom:4px; }
+.program .related p,.program .records p { font-size:.92rem; color:var(--muted); }
+.program details { margin-top:17px; }
+.program summary { display:flex; align-items:baseline; width:fit-content; gap:10px; cursor:pointer; font-size:.9rem; color:var(--accent); list-style:none; padding:5px 0; }
+.program summary::-webkit-details-marker { display:none; }
+.program summary::before { content:"+"; font:400 1.08rem/1 var(--mono); }
+.program details[open] summary::before { content:"−"; }
+.program summary:hover { text-decoration:underline; text-underline-offset:.2em; }
+.program .records { margin-top:8px; padding:8px clamp(16px,2vw,26px); background:#f8f9fa; }
+.program .records article { display:grid; grid-template-columns:minmax(190px, .65fr) minmax(0,1.6fr); gap:24px; padding:15px 0; scroll-margin-top:20px; }
+.program .records h3 { font-size:1.12rem; line-height:1.38; }
+.program .records .links { margin-top:6px; font-size:.84rem; }
+.program .records p { color:var(--text); }
+@media(max-width:840px) {
+  .program { padding-top:24px; }
+  .program .split { grid-template-columns:1fr; gap:17px; }
+  .program .opening { padding-bottom:20px; }
+  .program .opening p { max-width:none; font-size:1rem; }
+  .program .area { padding:24px 0; }
+  .program h2 { margin-bottom:16px; gap:10px; }
+  .program figure { padding:17px 20px; }
+  .program .related { margin-top:20px; }
+  .program .records article { grid-template-columns:1fr; gap:5px; }
+}
+@media(max-width:400px) {
+  .program .areas a { gap:8px; font-size:.88rem; }
+  .program .sequence { font-size:.83rem; gap:5px; }
+  .program figure { padding:16px 12px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print { .program .areas,.program summary { display:none; } .program details::details-content { content-visibility:visible; } .program article,.program figure { break-inside:avoid; } }
+</style>
 </head>
 <body class="risu-editorial-tab">
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="RISU Institute home"><span class="brand-risu">RISU</span><span class="brand-institute">Institute</span></a><nav class="nav" aria-label="Primary"><a href="/work/" aria-current="page">Research</a><a href="/research/">Publications</a><a href="/tools/">Tools</a><a href="/data/">Data</a><a href="/about/">About</a></nav></div></header>
-<main>
-<section class="page-hero"><div class="wrap page-grid"><div><h1>Research</h1><p class="page-lede">How software preserves evidence and safeguards across systems, and how those safeguards are tested in practice.</p></div></div></section>
-<section class="research-map" aria-label="Research program map"><div class="wrap research-map-grid"><p class="section-kicker">Program map</p><div class="research-map-list"><article class="research-map-item"><span>01</span><h2>Closure and reliance</h2><p>What must be established before a consequence can safely govern action?</p></article><article class="research-map-item"><span>02</span><h2>Evidence transport</h2><p>What justifies a machine-readable premise after it crosses a system boundary?</p></article><article class="research-map-item"><span>03</span><h2>Semantic preservation</h2><p>What meaning survives translation into another interface or carrier?</p></article></div></div></section>
-<section class="thread-section" id="consequence-closure"><div class="wrap"><div class="thread-head"><p class="section-kicker">Research thread 01</p><h2>Reliance, finality, and consequence closure.</h2></div><div class="research-ledger">
-<article class="research-entry"><span class="entry-index">01.1</span><div><p class="entry-label">Consequence assurance · RISU Technical Note 2026-03</p><h3><a href="/work/consequence-closure/">Consequence Closure</a></h3><p class="entry-question">When an automated system acts, some of its effects may remain uncertain. This project develops a formal method for identifying the unresolved effects and the evidence needed to settle them.</p><p class="entry-summary">Tests include a bounded Cedar policy evaluation and cross-system experiments at actual execution points.</p><div class="entry-links"><a href="/work/consequence-closure/">Project record →</a><a href="/research/technical-notes/2026-03/">Technical Note 2026-03 →</a><a href="/tools/consequence-closure/">Open the Inspector →</a><a href="https://doi.org/10.5281/zenodo.22095595">Inspector archive v0.5.0 →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Consequence determinacy at the action boundary</dd></div><div><dt>Formal core</dt><dd>Witnesses · obligation families · Establishments · Routes</dd></div><div><dt>External gate</dt><dd>Cedar 4.12.0 · exact bounded P1 · 0 mismatches</dd></div></dl></aside></article>
+<main class="wrap program">
+  <div class="opening split">
+    <div>
+      <h1>Research</h1>
+      <p>RISU studies how decisions depend on the evidence behind them. We replay software actions, rerun published analyses and trace public instructions back to the rules in force at the time.</p>
+    </div>
+    <nav class="areas" aria-label="Research areas">
+      <a href="#agent-safeguards"><span class="number" aria-hidden="true">01</span>Agent interfaces and safeguards</a>
+      <a href="#software-evidence"><span class="number" aria-hidden="true">02</span>Software and research evidence</a>
+      <a href="#public-institutions"><span class="number" aria-hidden="true">03</span>Law and public institutions</a>
+    </nav>
+  </div>
 
-<article class="research-entry"><span class="entry-index">01.2</span><div><p class="entry-label">Reliance · RISU Technical Note 2026-02</p><h3><a href="/work/reliance-before-closure/">Reliance Before Closure</a></h3><p class="entry-question">A system sometimes needs to act on verified evidence before an entire workflow has finished.</p><p class="entry-summary">The project derives stability margins and tests whether a proposed action remains within the supported bounds.</p><div class="entry-links"><a href="/work/reliance-before-closure/">Project record →</a><a href="/research/technical-notes/2026-02/">Technical Note 2026-02 →</a><a href="/tools/reliance-inspector/">Open Reliance Inspector →</a><a href="https://doi.org/10.5281/zenodo.22037607">Inspector archive v0.4.0 →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Claim-specific reliance before workflow closure</dd></div><div><dt>Profile</dt><dd>THRESHOLD_SLACK_V0</dd></div><div><dt>Commissioning</dt><dd>Kubernetes · trust-scoped · SUPPORTED before broader closure</dd></div></dl></aside></article>
+  <section class="area" id="agent-safeguards" aria-labelledby="agent-safeguards-title">
+    <h2 id="agent-safeguards-title"><span class="number" aria-hidden="true">01</span>Agent interfaces and safeguards</h2>
+    <div class="study split">
+      <div>
+        <h3>A correct result can hide a missed safeguard</h3>
+        <p>We built RAC Conformance to check what an agent did and in what order. In a follow-up experiment, we ran 32 tests on each of 31 faulty versions of a program. In 198 of 992 runs, the final state matched the reference but the execution record revealed a violation.</p>
+        <div class="links"><a href="/tools/#rac-conformance">RAC Conformance</a>
+            <a href="https://github.com/risu-research/rac/blob/main/reproduction/README.md#selected-follow-up-experiments">Reproduce the experiment</a>
+            <a href="/research/#ssr-2026">Original SSR paper</a></div>
+      </div>
+      <figure>
+          <figcaption>Two ways to save the same file</figcaption>
+          <div class="sequence">
+            <small>Required order</small>
+            <span>Check permission</span><div aria-hidden="true">→</div><span>Save file</span>
+            <small>Permission checked too late</small>
+            <span>Save file</span><div aria-hidden="true">→</div><span>Check permission</span>
+          </div>
+      </figure>
+    </div>
+    <div class="related split">
+        <article>
+          <h3><a href="/research/#bigdata-2026-clawback">After the Clawback</a></h3>
+          <p>In a legal workflow experiment, three of four historical checkpoints retained a revoked data marker after we repaired the latest state.</p>
+        </article>
+        <article>
+          <h3><a href="/tools/#risu-verify">RISU Verify</a></h3>
+          <p>A tool can display the version a reviewer approved and still merge a different one. RISU Verify tests whether the approval controls the merge.</p>
+        </article>
+    </div>
+    <details>
+      <summary>Interface tests and formal methods</summary>
+      <div class="records">
+        <article id="semantic-preservation">
+          <h3><a href="/work/projection-assurance/">Projection Assurance</a></h3>
+          <div>
+            <p>Tests whether a safeguard still controls the outcome when an agent uses a different interface.</p>
+            <div class="links"><a href="/research/technical-notes/2026-04/">Technical Note 2026-04</a>
+            <a href="/tools/#workbench">RISU Verify Workbench</a>
+            <a href="https://doi.org/10.5281/zenodo.22149593">Software archive</a>
+            <a href="https://doi.org/10.5281/zenodo.22149517">Evaluation files</a></div>
+          </div>
+        </article>
+        <article id="consequence-closure">
+          <h3><a href="/work/consequence-closure/">Consequence Closure</a></h3>
+          <div>
+            <p>A method for identifying which effects of an action remain unresolved and what evidence would settle them.</p>
+            <div class="links"><a href="/research/technical-notes/2026-03/">Technical Note 2026-03</a>
+            <a href="/tools/consequence-closure/">Inspector</a>
+            <a href="https://doi.org/10.5281/zenodo.22095595">Archive</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/work/reliance-before-closure/">Reliance Before Closure</a></h3>
+          <div>
+            <p>Tests whether a decision would hold across the possible outcomes of unfinished work.</p>
+            <div class="links"><a href="/research/technical-notes/2026-02/">Technical Note 2026-02</a>
+            <a href="/tools/reliance-inspector/">Inspector</a>
+            <a href="https://doi.org/10.5281/zenodo.22037607">Archive</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/work/bounded-agent-closure/">Bounded Agent Closure</a></h3>
+          <div>
+            <p>Tracks pending actions and commitments after an agent loses authority to act.</p>
+            <div class="links"><a href="/research/technical-notes/2026-01/">Technical Note 2026-01</a>
+            <a href="/tools/agent-closure-inspector/">Inspector</a>
+            <a href="https://doi.org/10.5281/zenodo.22005419">Archive</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/work/problem-semantics/">OpenAPI to MCP error details</a></h3>
+          <div>
+            <p>Three translation designs lost machine-readable error details in all 11 applicable cases. A fourth preserved them in all 11.</p>
+            <div class="links"><a href="https://github.com/risu-research/openapi-mcp-problem-semantics">Source code</a>
+            <a href="https://doi.org/10.5281/zenodo.21911147">Archive</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/work/http-mcp-method-inference/">HTTP methods and MCP tool annotations</a></h3>
+          <div>
+            <p>Of 40 mappings tested, 26 assigned a property to a tool that its HTTP method alone could not guarantee.</p>
+            <div class="links"><a href="https://github.com/risu-research/http-mcp-method-inference-soundness-profile/releases/tag/v0.2.1">Test cases</a></div>
+          </div>
+        </article>
+      </div>
+    </details>
+  </section>
 
-<article class="research-entry"><span class="entry-index">01.3</span><div><p class="entry-label">Finality and closure · RISU Technical Note 2026-01</p><h3><a href="/work/bounded-agent-closure/">Bounded Agent Closure</a></h3><p class="entry-question">Revoking an autonomous agent's authority is only one part of retiring it. This project follows outstanding executions, commitments and other attributable effects.</p><p class="entry-summary">A deterministic verifier tests whether each recorded consequence has reached its applicable terminal state.</p><div class="entry-links"><a href="/work/bounded-agent-closure/">Project record →</a><a href="/research/technical-notes/2026-01/">Technical Note 2026-01 →</a><a href="/tools/agent-closure-inspector/">Open the Inspector →</a><a href="https://doi.org/10.5281/zenodo.22005419">Software archive v0.3.1 →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Attributable consequence closure</dd></div><div><dt>Profile</dt><dd>RISU_AGENT_CLOSURE_V0</dd></div><div><dt>Verification</dt><dd>Deterministic · no LLM · no runtime network</dd></div></dl></aside></article>
-</div></div></section>
+  <section class="area" id="software-evidence" aria-labelledby="software-evidence-title">
+    <h2 id="software-evidence-title"><span class="number" aria-hidden="true">02</span>Software and research evidence</h2>
+    <div class="study split">
+      <div>
+        <h3>A gap in size reporting shrank when one project was left out</h3>
+        <p>In 1,699 pull requests, a detector flagged software size reports more often in the “agentic” group than in the “human candidate” group. ClaimScope traced much of that gap to Rspack. Replaying the detector on bot comments alone reproduced all 83 detections there.</p>
+        <div class="links"><a href="/research/#bigdata-2026-claimscope">ClaimScope at IEEE BigData</a>
+            <a href="https://doi.org/10.5281/zenodo.24547363">Data and code</a></div>
+      </div>
+      <figure>
+          <figcaption>Gap in detection rates, in percentage points</figcaption>
+          <dl class="bars">
+            <dt>All 440 repositories</dt>
+            <dd><i style="--length:89%" aria-hidden="true"></i>8.9</dd>
+            <dt>Without Rspack</dt>
+            <dd><i style="--length:13%" aria-hidden="true"></i>1.3</dd>
+          </dl>
+      </figure>
+    </div>
+    <div class="related split">
+        <article>
+          <h3><a href="/data/#evidence-handoff-benchmark">Evidence Handoff Benchmark</a></h3>
+          <p>Thirteen matched pairs let researchers test whether reviewing original files or extracted details changes the verdict on a software task. <a href="/tools/#risu-probe-evidence">RISU Probe Evidence →</a></p>
+        </article>
+        <article>
+          <h3><a href="/research/#bigdata-2026-trustmore">What Must a Web-Agent Log Remember?</a></h3>
+          <p>In 175 of 600 recorded actions, the top ten candidates for review omitted the element the agent actually used.</p>
+        </article>
+    </div>
+    <details>
+      <summary>Software studies and evidence checks</summary>
+      <div class="records">
+        <article>
+          <h3><a href="/research/#inciscos-2026-81">Security repairs in PyPI</a></h3>
+          <div>
+            <p>Tracks how long users on a given Python version must wait for a compatible release after a security fix appears.</p>
+            <div class="links"><a href="https://github.com/risu-research/pypi-repair-reachability/tree/v1.1.0">Reproduction code</a></div>
+          </div>
+        </article>
+        <article id="evidence-transport">
+          <h3><a href="/work/negative-result-warrant/">Negative Result Warrant</a></h3>
+          <div>
+            <p>Checks whether a search covered the records needed to justify acting on a result of zero.</p>
+            <div class="links"><a href="/tools/negative-result-warrant/">Inspector</a>
+            <a href="https://github.com/risu-research/negative-result-warrant">Reference profile</a>
+            <a href="https://github.com/risu-research/negative-result-warrant-agents-consumer/releases/tag/v0.1.0-rc.1">Agents SDK example</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/work/closureprobe/">ClosureProbe</a></h3>
+          <div>
+            <p>Follows empty search results across interfaces to locate where the evidence for a claim of absence changes.</p>
+            <div class="links"><a href="https://github.com/risu-research/closureprobe/releases/tag/v0.1.0-rc3">50 test cases</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/work/native-plus/">Native++ v0.2</a></h3>
+          <div>
+            <p>Tests whether a verifier can reuse GitHub release attestations and reject evidence for the wrong release.</p>
+            <div class="links"><a href="https://github.com/risu-research/risu-institute/tree/main/records/native-plus-v0.2">Experiment files</a></div>
+          </div>
+        </article>
+      </div>
+    </details>
+  </section>
 
-<section class="thread-section" id="evidence-transport"><div class="wrap"><div class="thread-head"><p class="section-kicker">Research thread 02</p><h2>Evidence qualification and transport.</h2></div><div class="research-ledger">
-<article class="research-entry"><span class="entry-index">02.1</span><div><p class="entry-label">Evidence qualification · frozen experimental record</p><h3><a href="/work/native-plus/">Native++ v0.2</a></h3><p class="entry-question">GitHub release attestations already supply cryptographic evidence about software releases and assets.</p><p class="entry-summary">Four precommitted checks tested whether a general evidence model could reuse those attestations without changing its core. Mutation and wrong-release controls were rejected.</p><div class="entry-links"><a href="/work/native-plus/">Read the experimental record →</a><a href="https://github.com/risu-research/risu-institute/tree/main/records/native-plus-v0.2">Canonical GitHub record →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Native evidence admission and evidence-topology collapse</dd></div><div><dt>Status</dt><dd>Frozen v0.2 · primary PASS</dd></div><div><dt>Generic changes</dt><dd>0 across all precommitted generic surfaces</dd></div></dl></aside></article>
-
-<article class="research-entry"><span class="entry-index">02.2</span><div><p class="entry-label">Evidence transport · experimental conformance system</p><h3><a href="/work/closureprobe/">ClosureProbe</a></h3><p class="entry-question">An empty result can lose its original meaning when passed through several software interfaces.</p><p class="entry-summary">ClosureProbe traces the evidence from the source to the receiver and identifies where support for a negative conclusion changes. Its rc3 record includes 50 adversarial and control cases.</p><div class="entry-links"><a href="/work/closureprobe/">Read ClosureProbe →</a><a href="https://github.com/risu-research/closureprobe/releases/tag/v0.1.0-rc3">Frozen rc3 release →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Negative-evidence integrity across boundaries</dd></div><div><dt>Status</dt><dd>Experimental rc3 · receiver-anchored</dd></div><div><dt>Frozen corpus</dt><dd>50 cases · 50 / 50 reproduced</dd></div></dl></aside></article>
-
-<article class="research-entry"><span class="entry-index">02.3</span><div><p class="entry-label">Negative evidence · executable reference profile</p><h3><a href="/work/negative-result-warrant/">Negative Result Warrant</a></h3><p class="entry-question">When a query returns zero results, a later operation needs evidence that the query actually covered the relevant records.</p><p class="entry-summary">This project tests the connection between the exact search result and the premise used by the consuming operation, including a reproduced Algolia comparison.</p><div class="entry-links"><a href="/work/negative-result-warrant/">Understand Negative Result Warrant →</a><a href="/tools/negative-result-warrant/">Open the Inspector →</a><a href="https://github.com/risu-research/negative-result-warrant">Reference profile →</a><a href="https://github.com/risu-research/negative-result-warrant-agents-consumer/releases/tag/v0.1.0-rc.1">Agents SDK consumer →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Qualification of bounded negative premises</dd></div><div><dt>Recorded contrast</dt><dd>Q UNKNOWN · Q′ WARRANTED_ZERO</dd></div><div><dt>Downstream gate</dt><dd>Exact MATCH passes · mismatch blocks</dd></div></dl></aside></article>
-</div></div></section>
-
-<section class="thread-section" id="semantic-preservation"><div class="wrap"><div class="thread-head"><p class="section-kicker">Research thread 03</p><h2>Semantic identity and preservation.</h2></div><div class="research-ledger">
-<article class="research-entry"><span class="entry-index">03.1</span><div><p class="entry-label">Projection assurance · RISU Technical Note 2026-04</p><h3><a href="/work/projection-assurance/">Projection Assurance</a></h3><p class="entry-question">Agent-facing tools often wrap existing software operations. Projection Assurance tests whether the safeguards of those operations continue to govern the resulting effects.</p><p class="entry-summary">RISU Verify develops executable checks and cross-system evaluations of this preservation problem.</p><div class="entry-links"><a href="/work/projection-assurance/">Understand Projection Assurance →</a><a href="/research/technical-notes/2026-04/">Technical Note 2026-04 →</a><a href="/tools/#workbench">RISU Verify Workbench →</a><a href="https://doi.org/10.5281/zenodo.22149593">Current software v0.7.0 →</a><a href="https://doi.org/10.5281/zenodo.22149517">Frozen Evaluation Capsule →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Consequence preservation across agent-facing projections</dd></div><div><dt>Evaluation</dt><dd>Frozen v0.2.0 Evaluation Capsule</dd></div><div><dt>Current core</dt><dd>Consequence-Preserving Projections v0.7.0</dd></div></dl></aside></article>
-
-<article class="research-entry"><span class="entry-index">03.2</span><div><p class="entry-label">Semantic preservation · experimental profile</p><h3><a href="/work/problem-semantics/">OpenAPI→MCP Problem-Semantics Preservation Profile</a></h3><p class="entry-question">An API can describe errors using RFC 9457 Problem Details. Translation into MCP may lose their machine-readable meaning.</p><p class="entry-summary">Three tested translation architectures lost meaning in all 11 in-scope cases; a constructive translation preserved all 11 within the tested profile.</p><div class="entry-links"><a href="/work/problem-semantics/">Experimental record →</a><a href="https://github.com/risu-research/openapi-mcp-problem-semantics">Canonical repository →</a><a href="https://doi.org/10.5281/zenodo.21911147">Archived v0.1.0-rc1 →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Silent semantic loss</dd></div><div><dt>Frozen corpus</dt><dd>12 cases</dd></div><div><dt>Constructive control</dt><dd>11 preserved · 0 loss · 0 invented · 1 N/A</dd></div></dl></aside></article>
-
-<article class="research-entry"><span class="entry-index">03.3</span><div><p class="entry-label">Semantic inference · experimental profile</p><h3><a href="/work/http-mcp-method-inference/">HTTP→MCP Method-Inference Soundness Profile</a></h3><p class="entry-question">HTTP methods have defined semantics. This project tests which tool annotations follow from those semantics when HTTP operations are exposed through MCP.</p><p class="entry-summary">The executable profile evaluates 40 states across GET, POST, PUT, PATCH and DELETE against implementation and operation-level examples.</p><div class="entry-links"><a href="/work/http-mcp-method-inference/">Read the experimental profile →</a><a href="https://github.com/risu-research/http-mcp-method-inference-soundness-profile/releases/tag/v0.2.1">Public review artifact →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Unsupported semantic gain</dd></div><div><dt>Conformance oracle</dt><dd>40 states · 14 sound · 26 unsound</dd></div><div><dt>Status</dt><dd>Experimental draft · v0.2.1</dd></div></dl></aside></article>
-
-<article class="research-entry"><span class="entry-index">03.4</span><div><p class="entry-label">Semantic identity · experimental semantic</p><h3><a href="/rels/appeal">Appeal</a></h3><p class="entry-question">A generic client should be able to identify a route for requesting reconsideration of a decision, even when providers use different labels.</p><p class="entry-summary">The project defines an experimental Web Linking relation for that purpose, with supporting interoperability records.</p><div class="entry-links"><a href="/rels/appeal">Semantic specification →</a><a href="/work/appeal-interoperability/">Interoperability evidence →</a></div></div><aside class="entry-meta"><dl><div><dt>Focus</dt><dd>Missing shared semantic identity</dd></div><div><dt>Status</dt><dd>Experimental v0.2</dd></div><div><dt>Controlled interoperability</dt><dd>Demonstrated</dd></div></dl></aside></article>
-</div></div></section>
-
+  <section class="area" id="public-institutions" aria-labelledby="public-institutions-title">
+    <h2 id="public-institutions-title"><span class="number" aria-hidden="true">03</span>Law and public institutions</h2>
+    <div class="study split">
+      <div>
+        <h3>Two Medicaid policies started the clock too early</h3>
+        <p>Louisiana auditors flagged two MCNA Dental policies that counted the time to request a state fair hearing from the initial benefit notice. We matched the finding to the amended contract. The clock should have started when the member received the decision on their appeal.</p>
+        <div class="links"><a href="/research/conference-papers/siai-2026-110/">Medicaid appeals study</a>
+            <a href="https://github.com/risu-research/siai2026-medicaid-source-routing/blob/main/evidence/louisiana/2024_AUTHORITY_CROSSWALK.md">Compare the sources</a></div>
+      </div>
+      <figure>
+          <figcaption>Louisiana Medicaid · 2024 review period</figcaption>
+          <dl class="sources">
+            <div><dt>Two plan policies · Audit item 28</dt><dd>90–120 days from the initial adverse benefit notice</dd></div>
+            <div><dt>Amended contract · § 2.10.6.1</dt><dd>120 days from receipt of the appeal decision notice</dd></div>
+          </dl>
+      </figure>
+    </div>
+    <div class="related split">
+        <article>
+          <h3><a href="/research/presentations/yale-global-justice-2026/">Where AI data gets processed</a></h3>
+          <p>Across four AI platforms, we found documented options for in-country processing in 19 of 195 countries. Including multi-country zones raised the count to 42.</p>
+        </article>
+        <article>
+          <h3><a href="/data/#federal-ai-safeguards">Federal AI safeguards</a></h3>
+          <p>Compare how federal agencies reported eight safeguards for 227 deployed, high-impact AI use cases in the 2025 inventory.</p>
+        </article>
+    </div>
+    <details>
+      <summary>Public records, data access and appeals</summary>
+      <div class="records">
+        <article>
+          <h3><a href="/data/#colorado">Colorado business registry</a></h3>
+          <div>
+            <p>On a single day, 15,660 business IDs shared one transaction ID. The RISUAP series lets researchers compare counts by row, business and transaction.</p>
+            <div class="links"><a href="/data/#guide-title">Counting guide</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/research/conference-papers/bibm-2026-p283/">Clinical trial data portals</a></h3>
+          <div>
+            <p>Three archived pages named the expected sponsor but displayed policy text matching another company’s.</p>
+            <div class="links"><a href="https://doi.org/10.5281/zenodo.24961424">Research archive</a></div>
+          </div>
+        </article>
+        <article>
+          <h3><a href="/rels/appeal">Appeal link relation</a></h3>
+          <div>
+            <p>An experimental web link lets software find where to request reconsideration even when services label that route differently.</p>
+            <div class="links"><a href="/work/appeal-interoperability/">Interoperability tests</a></div>
+          </div>
+        </article>
+      </div>
+    </details>
+  </section>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><div><span class="footer-brand">RISU Institute</span><br>Washington, DC</div><div><a href="/research/">Publications</a> · <a href="https://github.com/risu-research">GitHub</a></div></div></footer>
 </body></html>

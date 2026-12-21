@@ -219,7 +219,8 @@ test("the public evidence page contains the frozen anchors and experimental limi
   assert.match(evidence, /one controlled clean-room experimental instance/iu);
   assert.match(evidence, /not demonstrated/iu);
   assert.match(evidence, /The experiments tested only the extension URI\./u);
-  assert.ok(evidence.includes(revisedCausalStatement));
+  assert.match(evidence, /With context and target held constant, changing the relation identifier changed discovery\./u);
+  assert.match(evidence, /The consumer used the asserted relation identity\./u);
   assert.doesNotMatch(evidence, /isolated the semantic match as the cause/iu);
   assert.doesNotMatch(evidence, /proof of (?:ecosystem )?adoption/iu);
 });

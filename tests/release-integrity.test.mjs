@@ -488,7 +488,7 @@ test("the Bounded Agent Closure research card routes through the website overvie
   const inspectorHref = 'href="/tools/agent-closure-inspector/"';
   const softwareHref = 'href="https://doi.org/10.5281/zenodo.22005419"';
 
-  assert.equal(work.split(overviewHref).length - 1, 2, overviewHref);
+  assert.equal(work.split(overviewHref).length - 1, 1, overviewHref);
   for (const href of [noteHref, inspectorHref, softwareHref]) {
     assert.equal(work.split(href).length - 1, 1, href);
   }

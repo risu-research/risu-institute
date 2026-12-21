@@ -16,7 +16,8 @@ const bindingDigest =
 test("Native++ research card opens the dedicated website record first", async () => {
   const work = await readFile(workPath, "utf8");
   assert.ok(work.includes('<h3><a href="/work/native-plus/">Native++ v0.2</a></h3>'));
-  assert.ok(work.includes('<a href="/work/native-plus/">Read the experimental record →</a>'));
+  assert.equal(work.split('href="/work/native-plus/"').length - 1, 1);
+  assert.ok(work.indexOf('href="/work/native-plus/"') < work.indexOf(canonicalRecord));
   assert.ok(work.includes(canonicalRecord));
 });
 

@@ -19,7 +19,7 @@ test("Consequence Closure has a website-first conceptual overview", async () => 
   const home = await readPublic("index.html");
   const page = await readPublic(overviewPath);
 
-  assert.equal(work.split('href="/work/consequence-closure/"').length - 1, 2);
+  assert.equal(work.split('href="/work/consequence-closure/"').length - 1, 1);
   assert.ok(work.includes('<h3><a href="/work/consequence-closure/">Consequence Closure</a></h3>'));
   assert.equal(home.split('href="/work/consequence-closure/"').length - 1, 1);
 

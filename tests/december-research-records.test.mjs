@@ -9,7 +9,9 @@ test("December research records preserve institutional copy, scope and publicati
  }
  for(const page of [home,pubs,data]){assert.match(page,/10\.7910\/DVN\/MFSD31/);assert.doesNotMatch(page,/Moon Hwan Lee|Moon Lee/);}
  assert.match(data,/id="federal-ai-safeguards"/);for(const n of ["227","1,816","3,611","25,651","14 April 2026"])assert.ok(data.includes(n));
- assert.match(pubs,/19 of 63 submissions, including 13 regular research papers/);
+ const ssr=[...pubs.matchAll(/<article\b[^>]*\bid="ssr-2026"[^>]*>[\s\S]*?<\/article>/g)];
+ assert.equal(ssr.length,1,"SSR publication record must be unique");
+ for(const value of ["Regular research paper","Presented 14 December","Published online 14 December 2026","Springer LNCS 17386 (2027), pp. 210–231","https://doi.org/10.1007/978-3-032-47240-3_10","https://ssresearch26.umbc.edu/program/schedule/","/tools/#rac-conformance"]) assert.ok(ssr[0][0].includes(value),value);
  assert.doesNotMatch(home,/Lightning talk selected|Poster paper accepted|Quito \(online\)/);
  assert.match(pubs,/openreview\.net\/forum\?id=qoOSn6TFQj/);
  const records=[...data.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

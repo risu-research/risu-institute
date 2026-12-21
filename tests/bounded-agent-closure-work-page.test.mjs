@@ -18,7 +18,7 @@ test("Bounded Agent Closure has a website-first conceptual overview", async () =
   const work = await readPublic("work/index.html");
   const page = await readPublic(overviewPath);
 
-  assert.equal(work.split('href="/work/bounded-agent-closure/"').length - 1, 2);
+  assert.equal(work.split('href="/work/bounded-agent-closure/"').length - 1, 1);
   assert.ok(work.includes('<h3><a href="/work/bounded-agent-closure/">Bounded Agent Closure</a></h3>'));
 
   for (const expected of [

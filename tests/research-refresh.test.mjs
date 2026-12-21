@@ -55,33 +55,28 @@ test("the institutional 2026-02 PDF is the selected published file", async () =>
   assert.ok(bytes.length < 5 * 1024 * 1024);
 });
 
-test("the research program is ordered by current threads and latest work", async () => {
+test("the research program retains projects in their current research areas", async () => {
   const work = await readPublic("work/index.html");
-  const positions = [
-    "Consequence Closure",
-    "Reliance Before Closure",
-    "Bounded Agent Closure",
-    "Native++ v0.2",
-    "ClosureProbe",
-    "Negative Result Warrant",
-    "OpenAPI→MCP Problem-Semantics Preservation Profile",
-    "HTTP→MCP Method-Inference Soundness Profile",
-    "Appeal",
-  ].map((title) => work.indexOf(title));
-  assert.ok(positions.every((position) => position >= 0));
-  for (let i = 1; i < positions.length; i += 1) assert.ok(positions[i - 1] < positions[i]);
-  for (const thread of [
-    "Reliance, finality, and consequence closure.",
-    "Evidence qualification and transport.",
-    "Semantic identity and preservation.",
-  ]) assert.ok(work.includes(thread));
+  const areas = {
+    "agent-safeguards": ["/work/projection-assurance/","/work/consequence-closure/","/work/reliance-before-closure/","/work/bounded-agent-closure/","/work/problem-semantics/","/work/http-mcp-method-inference/"],
+    "software-evidence": ["/work/native-plus/","/work/closureprobe/","/work/negative-result-warrant/","/data/#evidence-handoff-benchmark"],
+    "public-institutions": ["/rels/appeal","/data/#cooperative-purchasing","/data/#colorado","/data/#federal-ai-safeguards"],
+  };
+  for (const [id, hrefs] of Object.entries(areas)) {
+    const sections = [...work.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].filter(m=>m[0].startsWith('<section class="area" id="'+id+'"'));
+    assert.equal(sections.length,1,id);
+    for (const href of hrefs) {
+      assert.equal(sections[0][0].split('<h3><a href="'+href+'">').length-1,1,href);
+    }
+  }
 });
 
 test("Native++ opens a dedicated website record before the GitHub deep record", async () => {
   const work = await readPublic("work/index.html");
   const record = await readPublic("work/native-plus/index.html");
 
-  assert.equal(work.split('href="/work/native-plus/"').length - 1, 2);
+  assert.equal(work.split('href="/work/native-plus/"').length - 1, 1);
+  assert.ok(work.indexOf('href="/work/native-plus/"') < work.indexOf(nativePlusRecordUrl));
   assert.equal(work.split(nativePlusRecordUrl).length - 1, 1);
   assert.ok(!work.includes('id="native-plus-v0-2"'));
 
@@ -113,7 +108,8 @@ test("HTTP to MCP method inference opens a dedicated explanatory profile page", 
   const work = await readPublic("work/index.html");
   const profile = await readPublic("work/http-mcp-method-inference/index.html");
 
-  assert.equal(work.split('href="/work/http-mcp-method-inference/"').length - 1, 2);
+  assert.equal(work.split('href="/work/http-mcp-method-inference/"').length - 1, 1);
+  assert.ok(work.includes('<h3><a href="/work/http-mcp-method-inference/">'));
   for (const expected of [
     '<link rel="canonical" href="https://risuinstitute.org/work/http-mcp-method-inference/">',
     "The question",

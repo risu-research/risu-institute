@@ -32,17 +32,17 @@ test("homepage presents RISU as an institutional research program, not a SaaS la
 test("research program preserves the three explicit threads and all current projects", async () => {
   const h = await read("public/work/index.html");
   for (const x of [
-    "Reliance, finality, and consequence closure.",
-    "Evidence qualification and transport.",
-    "Semantic identity and preservation.",
+    "Agent interfaces and safeguards",
+    "Software and research evidence",
+    "Law and public institutions",
     "Consequence Closure",
     "Reliance Before Closure",
     "Bounded Agent Closure",
     "ClosureProbe",
     "Negative Result Warrant",
     "Projection Assurance",
-    "OpenAPI→MCP Problem-Semantics Preservation Profile",
-    "HTTP→MCP Method-Inference Soundness Profile",
+    "/work/problem-semantics/",
+    "/work/http-mcp-method-inference/",
     "Appeal",
   ]) assert.ok(h.includes(x), x);
 });

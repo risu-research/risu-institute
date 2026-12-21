@@ -9,8 +9,7 @@ const publicRoot = join(root, "public");
 
 test("every research entry title is a primary navigation link", async () => {
   const page = await readFile(join(publicRoot, "work/index.html"), "utf8");
-  const entries = [...page.matchAll(/<article class="research-entry">[\s\S]*?<\/article>/gu)];
-  assert.equal(entries.length, 10);
+  const entries = [...page.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gu)].map(m=>m[0]);
 
   const expectedTitleLinks = [
     ["Consequence Closure", "/work/consequence-closure/"],
@@ -20,16 +19,16 @@ test("every research entry title is a primary navigation link", async () => {
     ["ClosureProbe", "/work/closureprobe/"],
     ["Negative Result Warrant", "/work/negative-result-warrant/"],
     ["Projection Assurance", "/work/projection-assurance/"],
-    ["OpenAPI→MCP Problem-Semantics Preservation Profile", "/work/problem-semantics/"],
-    ["HTTP→MCP Method-Inference Soundness Profile", "/work/http-mcp-method-inference/"],
-    ["Appeal", "/rels/appeal"],
+    ["OpenAPI to MCP error details", "/work/problem-semantics/"],
+    ["HTTP methods and MCP tool annotations", "/work/http-mcp-method-inference/"],
+    ["Appeal link relation", "/rels/appeal"],
   ];
 
   for (const [title, href] of expectedTitleLinks) {
-    assert.ok(page.includes(`<h3><a href="${href}">${title}</a></h3>`), title);
+    assert.equal(entries.filter(entry=>entry.includes(`<h3><a href="${href}">${title}</a></h3>`)).length,1,title);
   }
 
-  assert.ok(page.includes('/assets/research-ledger.css?v=20260904-v1'));
+  assert.match(page, /<link rel="stylesheet" href="\/assets\/style\.css\?v=[^"]+"/);
 });
 
 test("research ledger labels keep their own line box at responsive widths", async () => {

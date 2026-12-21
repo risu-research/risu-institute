@@ -26,7 +26,11 @@ test("institutional public pages use white canvas, visible publication groups an
  const groups=[...pubs.matchAll(/<h2 class="publication-group-title"[^>]*>([^<]+)<\/h2>/g)].map(m=>m[1]);
  for(const group of ["Conference papers","Conference presentations","RISU Technical Notes","Research data"]) assert.equal(groups.filter(x=>x===group).length,1,group);
  const rows=[...pubs.matchAll(/<article class="publication-row"[^>]*>([\s\S]*?)<\/article>/g)].map(m=>m[1]);
- assert.ok(rows.length>=16,"Existing publication records must remain available");
+ const publicationRecords=[...pubs.matchAll(/<article class="publication-row"([^>]*)>([\s\S]*?)<\/article>/g)];
+ for(const [kind,value] of [["id","bigdata-2026-clawback"],["id","bigdata-2026-claimscope"],["id","bigdata-2026-trustmore"],["id","ssr-2026"],["id","inciscos-2026-81"],["href","/research/conference-papers/siai-2026-110/"],["href","/research/conference-papers/bibm-2026-p283/"],["href","/research/presentations/yale-global-justice-2026/"],["href","/research/technical-notes/2026-04/"],["href","/research/technical-notes/2026-03/"],["href","/research/technical-notes/2026-02/"],["href","/research/technical-notes/2026-01/"],["id","cooperative-purchasing"],["id","evidence-handoff-benchmark"],["id","federal-ai-safeguards"],["href","/data/#colorado"]]){
+  const matches=publicationRecords.filter(m=>kind==="id"?m[1].includes('id="'+value+'"'):m[2].includes('<h3><a href="'+value+'">'));
+  assert.equal(matches.length,1,"Missing or duplicate publication: "+value);
+ }
  for(const row of rows){assert.match(row,/<h3>\s*\S[\s\S]*?<\/h3>/);assert.match(row,/<div class="pub-actions">[\s\S]*?<a href="[^"]+"/);}
  for(const id of ["agent-safeguards","software-evidence","public-institutions"]) assert.match(work,new RegExp(`<section[^>]*id="${id}"`));
  assert.match(about,/An independent research initiative based in Washington, DC\./);

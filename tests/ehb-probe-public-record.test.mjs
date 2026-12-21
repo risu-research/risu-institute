@@ -5,7 +5,7 @@ const read=p=>readFile(new URL("../public/"+p,import.meta.url),"utf8");
 test("EHB and RISU Probe have linked dataset and beta records", async()=>{
   const [data,tools]=await Promise.all(["data/index.html","tools/index.html"].map(read));
   const ehb=data.match(/<section class="data-section wrap" id="evidence-handoff-benchmark"[\s\S]*?<\/section>/)?.[0];
-  const probe=tools.match(/<article class="rv-other-card" id="risu-probe-evidence"[\s\S]*?<\/article>/)?.[0];
+  const probe=tools.match(/<article\b[^>]*\bid="risu-probe-evidence"[\s\S]*?<\/article>/)?.[0];
   assert.ok(ehb); assert.ok(probe);
   for(const value of ["157","361","13","10.7910/DVN/VYY0XH","14510959","14510960","14510961","14510962","/tools/#risu-probe-evidence"]) assert.ok(ehb.includes(value),value);
   for(const value of ["Beta 0.2.0b1","Linux","Python 3.13","https://github.com/risu-research/risu-probe/releases/tag/evidence-v0.2.0b1","/data/#evidence-handoff-benchmark"]) assert.ok(probe.includes(value),value);

@@ -15,7 +15,7 @@ test("ClosureProbe has a website-first research record with the frozen rc3 ancho
   const page = await readPublic("work/closureprobe/index.html");
 
   assert.ok(work.includes('<h3><a href="/work/closureprobe/">ClosureProbe</a></h3>'));
-  assert.equal(work.split('href="/work/closureprobe/"').length - 1, 2);
+  assert.equal(work.split('href="/work/closureprobe/"').length - 1, 1);
   assert.equal(work.split(releaseUrl).length - 1, 1);
 
   for (const expected of [

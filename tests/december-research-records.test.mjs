@@ -12,5 +12,18 @@ test("December research records preserve institutional copy, scope and publicati
  assert.match(pubs,/19 of 63 submissions, including 13 regular research papers/);
  assert.doesNotMatch(home,/Lightning talk selected|Poster paper accepted|Quito \(online\)/);
  assert.match(pubs,/openreview\.net\/forum\?id=qoOSn6TFQj/);
- assert.equal((data.match(/"@type":"Dataset"/g)||[]).length,3);
+ const records=[...data.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map(m=>JSON.parse(m[1])).filter(record=>record["@type"]==="Dataset");
+ const identifiers=records.map(record=>record.identifier);
+ assert.equal(new Set(identifiers).size,records.length,"Dataset identifiers must be unique");
+ for(const record of records){
+  assert.match(record.identifier,/^10\.\d{4,9}\/\S+$/);
+  assert.equal(record.url,"https://doi.org/"+record.identifier);
+  assert.ok(record.name && record.version,"Dataset title and version are required");
+ }
+ for(const [id,version] of [["GYY4TM","1.0"],["MFSD31","2.0"],["VYY0XH","1.0"],["OBCNBN","1.0"]]){
+  const record=records.find(x=>x.identifier==="10.7910/DVN/"+id);
+  assert.ok(record,"Missing dataset "+id);
+  assert.equal(record.version,version,id);
+ }
 });
